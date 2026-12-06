@@ -926,20 +926,134 @@
     }
   
     /* ─── SCIENTIFIC ESSAY ─────────────────── */
-    .essay-list { margin-top: 64px; border-top: 1px solid var(--line); }
+    /* Catalog rows. This section keeps the paper/bronze Fraunces/Inter tone;
+       the LUCID theme on :root still governs the rest of the page. */
+    #essays {
+      --paper: #f6f4ee;
+      --paper-2: #efece3;
+      --ink: #161511;
+      --ink-soft: #46443d;
+      --muted: #837f74;
+      --bronze: #8f6f3e;
+      --bronze-bright: #b08d52;
+      --line: rgba(22,21,17,0.16);
+      --line-soft: rgba(22,21,17,0.08);
+      --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --sans: 'Inter', system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+    }
+    #essays::before { background: var(--bronze); }
+    #essays .section-no { color: var(--bronze); }
+    @media (prefers-color-scheme: dark) {
+      #essays {
+        --paper: #15140f;
+        --paper-2: #1b1914;
+        --ink: #efece3;
+        --ink-soft: #c8c3b6;
+        --muted: #8e897c;
+        --bronze: #c4a064;
+        --bronze-bright: #d4b074;
+        --line: rgba(246,244,238,0.18);
+        --line-soft: rgba(246,244,238,0.09);
+      }
+    }
+    .essay-list {
+      --essay-thumb: 96px;
+      margin-top: 64px;
+      border-top: 1px solid var(--line);
+    }
+    .essay-catalog-head,
+    .essay-row {
+      display: grid;
+      grid-template-columns: var(--essay-thumb) 118px minmax(0,1fr) auto;
+      gap: 18px 20px;
+      align-items: center;
+    }
+    .essay-catalog-head {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
     .essay-item { border-bottom: 1px solid var(--line); }
-    .essay-details > summary { list-style: none; cursor: pointer; display: block; padding: 42px 0 36px; }
+    .essay-details > summary {
+      list-style: none;
+      cursor: pointer;
+      display: block;
+      padding: 18px 8px;
+      transition: background 0.25s var(--ease);
+    }
     .essay-details > summary::-webkit-details-marker { display: none; }
-    .essay-top { display: flex; justify-content: space-between; align-items: center; gap: 16px 24px; flex-wrap: wrap; }
-    .essay-date { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--bronze); }
-    .essay-keys { display: flex; gap: 8px; flex-wrap: wrap; }
-    .essay-keys span { font-size: 0.64rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 5px 11px; border-radius: 999px; }
-    .essay-title { font-family: var(--serif); font-size: clamp(1.55rem, 3vw, 2.3rem); font-weight: 700; line-height: 1.22; letter-spacing: -0.01em; margin-top: 20px; }
-    .essay-cover { display: block; width: 100%; height: auto; margin-top: 26px; border: 1px solid var(--line-soft); }
-    .essay-more { display: inline-block; margin-top: 24px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bronze); }
-    .essay-more::after { content: '+'; margin-left: 10px; font-size: 1.05rem; font-weight: 400; }
-    .essay-details[open] .essay-more::after { content: '\2212'; }
-    .essay-body { max-width: 760px; padding: 4px 0 52px; }
+    .essay-details > summary:hover {
+      background: color-mix(in srgb, var(--bronze) 8%, transparent);
+    }
+    .essay-details[open] > summary,
+    .essay-details[open] > summary:hover {
+      background: color-mix(in srgb, var(--bronze) 10%, transparent);
+    }
+    .essay-details > summary:focus-visible {
+      outline: 2px solid var(--bronze);
+      outline-offset: -2px;
+    }
+    .essay-main { min-width: 0; }
+    .essay-date {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+    .essay-title {
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 1.6vw, 1.28rem);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      margin: 0 0 8px;
+    }
+    .essay-keys { display: flex; gap: 6px; flex-wrap: wrap; }
+    .essay-keys span {
+      font-family: var(--sans);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .essay-cover {
+      width: var(--essay-thumb);
+      height: 72px;
+      object-fit: cover;
+      display: block;
+      background: var(--paper-2);
+      border: 1px solid var(--line-soft);
+    }
+    .essay-more {
+      font-family: var(--sans);
+      color: var(--bronze);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .essay-more::after { content: ' +'; }
+    .essay-details[open] .essay-more::after { content: ' \2212'; }
+    .essay-body {
+      max-width: 760px;
+      margin-left: calc(var(--essay-thumb) + 20px);
+      padding: 4px 8px 28px 8px;
+    }
     .essay-body p { font-size: 0.98rem; font-weight: 300; color: var(--ink-soft); line-height: 1.95; margin-bottom: 20px; }
     .essay-body p.lede { font-size: 1.1rem; line-height: 1.8; color: var(--ink); }
     .essay-body h4 { font-family: var(--serif); font-size: 1.32rem; font-weight: 700; line-height: 1.3; margin: 40px 0 14px; }
@@ -953,6 +1067,19 @@
     .essay-sign { margin-top: 34px; }
     .essay-sign .nm { font-family: var(--serif); font-size: 1.08rem; color: var(--ink); }
     .essay-sign .af { font-size: 0.82rem; font-weight: 300; color: var(--muted); margin-top: 5px; }
+    @media (max-width: 760px) {
+      .essay-list { --essay-thumb: 72px; }
+      .essay-catalog-head { display: none; }
+      .essay-row {
+        grid-template-columns: var(--essay-thumb) minmax(0, 1fr);
+        grid-template-areas: "thumb title" "thumb meta";
+      }
+      .essay-cover { grid-area: thumb; }
+      .essay-meta { grid-area: meta; }
+      .essay-main { grid-area: title; }
+      .essay-more { display: none; }
+      .essay-body { margin-left: 0; }
+    }
 
     /* ═══ LUCID — Format I theme (2026-10-27 spec, applied 2026-10-28) ═══ */
     :root {
@@ -1058,13 +1185,6 @@
       .lb-prog i { background: #46b39c; }
     }
 
-/* First essay (oldest): title only until opened */
-.essay-item.essay-first .essay-details:not([open]) .essay-top,
-.essay-item.essay-first .essay-details:not([open]) .essay-cover,
-.essay-item.essay-first .essay-details:not([open]) .essay-more{display:none}
-.essay-item.essay-title-only .essay-details:not([open]) .essay-top,
-.essay-item.essay-title-only .essay-details:not([open]) .essay-cover,
-.essay-item.essay-title-only .essay-details:not([open]) .essay-more{display:none}
 </style>
 </head>
 <body>
@@ -1451,13 +1571,21 @@
       <div class="eyebrow reveal"><span class="section-no">05</span> Scientific Essay</div>
       <h2 class="section-title reveal">Scientific <em>Essays</em></h2>
       <div class="essay-list reveal">
+        <div class="essay-catalog-head" aria-hidden="true">
+          <span>Cover</span><span>Date</span><span>Title / keywords</span><span></span>
+        </div>
         <article class="essay-item">
           <details class="essay-details">
             <summary>
-              <div class="essay-top"><span class="essay-date">Dec 2026</span><span class="essay-keys"><span>Terahertz</span><span>Non-Destructive</span><span>Spectroscopy</span><span>6G</span></span></div>
-              <div class="essay-title">The Light We Cannot See: What Terahertz Opens</div>
-              <img class="essay-cover" src="essay_terahertz_v1_20261203.webp" alt="Ink drawing: an open suitcase of electronic parts and a folded stack of cloth sit inside concentric terahertz rings">
-              <span class="essay-more">Read the essay</span>
+              <div class="essay-row">
+                <img class="essay-cover" src="essay_terahertz_v1_20261203.webp" alt="Ink drawing: an open suitcase of electronic parts and a folded stack of cloth sit inside concentric terahertz rings">
+                <div class="essay-meta"><span class="essay-date">Dec 2026</span></div>
+                <div class="essay-main">
+                  <div class="essay-title">The Light We Cannot See: What Terahertz Opens</div>
+                  <span class="essay-keys"><span>Terahertz</span><span>Non-Destructive</span><span>Spectroscopy</span><span>6G</span></span>
+                </div>
+                <span class="essay-more">Read</span>
+              </div>
             </summary>
             <div class="essay-body">
 <p class="lede">The electromagnetic spectrum long had an empty interval. Between microwaves and infrared, roughly from 0.1 to 10 terahertz, lies a region that was too fast for electronic sources and too slow for optical detectors, and for a generation it stayed empty under the name of the terahertz gap. What filled it was the femtosecond laser. With time-domain spectroscopy, which generates terahertz waves with short pulses of light and reads the waveform itself along the time axis, this light became an instrument of the laboratory.</p>
@@ -1472,10 +1600,15 @@
         <article class="essay-item">
           <details class="essay-details">
             <summary>
-              <div class="essay-top"><span class="essay-date">Nov 2026</span><span class="essay-keys"><span>Building-Integrated PV</span><span>Semi-Transparent</span><span>Interface</span><span>City</span></span></div>
-              <div class="essay-title">The Conditions under Which a Window Becomes a Power Plant</div>
-              <img class="essay-cover" src="essay_window_power_v1.webp" alt="Ink drawing: a tall glass building facade with deep teal solar window cells and circuit traces">
-              <span class="essay-more">Read the essay</span>
+              <div class="essay-row">
+                <img class="essay-cover" src="essay_window_power_v1.webp" alt="Ink drawing: a tall glass building facade with deep teal solar window cells and circuit traces">
+                <div class="essay-meta"><span class="essay-date">Nov 2026</span></div>
+                <div class="essay-main">
+                  <div class="essay-title">The Conditions under Which a Window Becomes a Power Plant</div>
+                  <span class="essay-keys"><span>Building-Integrated PV</span><span>Semi-Transparent</span><span>Interface</span><span>City</span></span>
+                </div>
+                <span class="essay-more">Read</span>
+              </div>
             </summary>
             <div class="essay-body">
 <p class="lede">In a city, the largest empty surface is not the roof but the glass. For a window to become a power plant, what is needed is not efficiency alone but the physics of a surface that satisfies transparency, colour, lifetime and efficiency at the same time.</p>
@@ -1492,10 +1625,15 @@
         <article class="essay-item">
           <details class="essay-details">
             <summary>
-              <div class="essay-top"><span class="essay-date">Nov 2026</span><span class="essay-keys"><span>Lead-Free</span><span>Tin Perovskite</span><span>Crystallization</span><span>Lone Pair</span></span></div>
-              <div class="essay-title">The Long Detour Toward a Lead-Free Solar Cell</div>
-              <img class="essay-cover" src="essay_lead_free_v1.webp" alt="Ink drawing: a winding detour road curves around a deep teal ring toward a small sun on the horizon">
-              <span class="essay-more">Read the essay</span>
+              <div class="essay-row">
+                <img class="essay-cover" src="essay_lead_free_v1.webp" alt="Ink drawing: a winding detour road curves around a deep teal ring toward a small sun on the horizon">
+                <div class="essay-meta"><span class="essay-date">Nov 2026</span></div>
+                <div class="essay-main">
+                  <div class="essay-title">The Long Detour Toward a Lead-Free Solar Cell</div>
+                  <span class="essay-keys"><span>Lead-Free</span><span>Tin Perovskite</span><span>Crystallization</span><span>Lone Pair</span></span>
+                </div>
+                <span class="essay-more">Read</span>
+              </div>
             </summary>
             <div class="essay-body">
 <p class="lede">Removing lead from a perovskite is not the substitution of one element. It is learning again the physics of the moment a crystal is born, and that is why this road is not a straight line but a detour.</p>
@@ -1509,13 +1647,18 @@
             </div>
           </details>
         </article>
-        <article class="essay-item essay-title-only">
+        <article class="essay-item">
           <details class="essay-details">
             <summary>
-              <div class="essay-top"><span class="essay-date">Nov 2026</span><span class="essay-keys"><span>Efficiency Record</span><span>Scaling</span><span>Fill Factor</span><span>Module</span></span></div>
-              <div class="essay-title">The Shadow of the Record: What 34 Percent Does Not Say</div>
-              <img class="essay-cover" src="essay_record_shadow_v1.webp" alt="Ink drawing: a tiny glowing record cell shines over a large solar module that casts a long hatched shadow">
-              <span class="essay-more">Read the essay</span>
+              <div class="essay-row">
+                <img class="essay-cover" src="essay_record_shadow_v1.webp" alt="Ink drawing: a tiny glowing record cell shines over a large solar module that casts a long hatched shadow">
+                <div class="essay-meta"><span class="essay-date">Nov 2026</span></div>
+                <div class="essay-main">
+                  <div class="essay-title">The Shadow of the Record: What 34 Percent Does Not Say</div>
+                  <span class="essay-keys"><span>Efficiency Record</span><span>Scaling</span><span>Fill Factor</span><span>Module</span></span>
+                </div>
+                <span class="essay-more">Read</span>
+              </div>
             </summary>
             <div class="essay-body">
 <p class="lede">An efficiency record tells us the ceiling a material can reach. A module's efficiency, in contrast, tells us how honestly that material has been spread over a large area. The gap between the two numbers is precisely where solar-cell research stands today.</p>
@@ -1530,13 +1673,18 @@
           </details>
         </article>
 
-        <article class="essay-item essay-title-only">
+        <article class="essay-item">
           <details class="essay-details">
             <summary>
-              <div class="essay-top"><span class="essay-date">Nov 2026</span><span class="essay-keys"><span>Fundamental Physics</span><span>Carrier Identity</span><span>Nonradiative Recombination</span><span>Measurement</span></span></div>
-              <div class="essay-title">Back to Fundamental Physics: The Questions the Record Era Left Behind</div>
-              <img class="essay-cover" src="essay_fundamentals_cover_v1.webp" alt="Ink drawing: a dissolving staircase of record charts flows along a teal ribbon into a pristine perovskite lattice">
-              <span class="essay-more">Read the essay</span>
+              <div class="essay-row">
+                <img class="essay-cover" src="essay_fundamentals_cover_v1.webp" alt="Ink drawing: a dissolving staircase of record charts flows along a teal ribbon into a pristine perovskite lattice">
+                <div class="essay-meta"><span class="essay-date">Nov 2026</span></div>
+                <div class="essay-main">
+                  <div class="essay-title">Back to Fundamental Physics: The Questions the Record Era Left Behind</div>
+                  <span class="essay-keys"><span>Fundamental Physics</span><span>Carrier Identity</span><span>Nonradiative Recombination</span><span>Measurement</span></span>
+                </div>
+                <span class="essay-more">Read</span>
+              </div>
             </summary>
             <div class="essay-body">
 <p class="lede">The era of efficiency records left two kinds of questions behind. Some were answered by this material's physics long ago; others, no one has yet measured. The next advance in applications will come not from repeating optimization, but from finishing the fundamental measurements that were put off.</p>
@@ -1554,13 +1702,18 @@
           </details>
         </article>
 
-        <article class="essay-item essay-first">
+        <article class="essay-item">
           <details class="essay-details">
             <summary>
-              <div class="essay-top"><span class="essay-date">Oct 2026</span><span class="essay-keys"><span>AI Energy</span><span>Watts per Ton</span><span>Neuromorphic Memory</span><span>Polaron</span></span></div>
-              <div class="essay-title">The Age of Watts and Tons: Halide Perovskite</div>
-              <img class="essay-cover" src="essay_watts_tons_v1.webp" alt="Solar light enters a halide perovskite lattice whose bonds extend into a neural network">
-              <span class="essay-more">Read the essay</span>
+              <div class="essay-row">
+                <img class="essay-cover" src="essay_watts_tons_v1.webp" alt="Solar light enters a halide perovskite lattice whose bonds extend into a neural network">
+                <div class="essay-meta"><span class="essay-date">Oct 2026</span></div>
+                <div class="essay-main">
+                  <div class="essay-title">The Age of Watts and Tons: Halide Perovskite</div>
+                  <span class="essay-keys"><span>AI Energy</span><span>Watts per Ton</span><span>Neuromorphic Memory</span><span>Polaron</span></span>
+                </div>
+                <span class="essay-more">Read</span>
+              </div>
             </summary>
             <div class="essay-body">
 <p class="lede">The currency of AI is the watt and the ton. LHP is a material platform that changes the exchange rate of both quantities at the same time.</p>
