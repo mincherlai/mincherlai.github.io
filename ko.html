@@ -929,20 +929,134 @@
     }
   
     /* ─── SCIENTIFIC ESSAY ─────────────────── */
-    .essay-list { margin-top: 64px; border-top: 1px solid var(--line); }
+    /* Catalog rows. This section keeps the paper/bronze Fraunces/Inter tone;
+       the LUCID theme on :root still governs the rest of the page. */
+    #essays {
+      --paper: #f6f4ee;
+      --paper-2: #efece3;
+      --ink: #161511;
+      --ink-soft: #46443d;
+      --muted: #837f74;
+      --bronze: #8f6f3e;
+      --bronze-bright: #b08d52;
+      --line: rgba(22,21,17,0.16);
+      --line-soft: rgba(22,21,17,0.08);
+      --serif: 'Fraunces', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+      --sans: 'Inter', 'Pretendard Variable', 'Pretendard', system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+    }
+    #essays::before { background: var(--bronze); }
+    #essays .section-no { color: var(--bronze); }
+    @media (prefers-color-scheme: dark) {
+      #essays {
+        --paper: #15140f;
+        --paper-2: #1b1914;
+        --ink: #efece3;
+        --ink-soft: #c8c3b6;
+        --muted: #8e897c;
+        --bronze: #c4a064;
+        --bronze-bright: #d4b074;
+        --line: rgba(246,244,238,0.18);
+        --line-soft: rgba(246,244,238,0.09);
+      }
+    }
+    .essay-list {
+      --essay-thumb: 96px;
+      margin-top: 64px;
+      border-top: 1px solid var(--line);
+    }
+    .essay-catalog-head,
+    .essay-row {
+      display: grid;
+      grid-template-columns: var(--essay-thumb) 118px minmax(0,1fr) auto;
+      gap: 18px 20px;
+      align-items: center;
+    }
+    .essay-catalog-head {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
     .essay-item { border-bottom: 1px solid var(--line); }
-    .essay-details > summary { list-style: none; cursor: pointer; display: block; padding: 42px 0 36px; }
+    .essay-details > summary {
+      list-style: none;
+      cursor: pointer;
+      display: block;
+      padding: 18px 8px;
+      transition: background 0.25s var(--ease);
+    }
     .essay-details > summary::-webkit-details-marker { display: none; }
-    .essay-top { display: flex; justify-content: space-between; align-items: center; gap: 16px 24px; flex-wrap: wrap; }
-    .essay-date { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--bronze); }
-    .essay-keys { display: flex; gap: 8px; flex-wrap: wrap; }
-    .essay-keys span { font-size: 0.64rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 5px 11px; border-radius: 999px; }
-    .essay-title { font-family: var(--serif); font-size: clamp(1.55rem, 3vw, 2.3rem); font-weight: 700; line-height: 1.22; letter-spacing: -0.01em; margin-top: 20px; }
-    .essay-cover { display: block; width: 100%; height: auto; margin-top: 26px; border: 1px solid var(--line-soft); }
-    .essay-more { display: inline-block; margin-top: 24px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bronze); }
-    .essay-more::after { content: '+'; margin-left: 10px; font-size: 1.05rem; font-weight: 400; }
-    .essay-details[open] .essay-more::after { content: '\2212'; }
-    .essay-body { max-width: 760px; padding: 4px 0 52px; }
+    .essay-details > summary:hover {
+      background: color-mix(in srgb, var(--bronze) 8%, transparent);
+    }
+    .essay-details[open] > summary,
+    .essay-details[open] > summary:hover {
+      background: color-mix(in srgb, var(--bronze) 10%, transparent);
+    }
+    .essay-details > summary:focus-visible {
+      outline: 2px solid var(--bronze);
+      outline-offset: -2px;
+    }
+    .essay-main { min-width: 0; }
+    .essay-date {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bronze);
+    }
+    .essay-title {
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 1.6vw, 1.28rem);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      margin: 0 0 8px;
+    }
+    .essay-keys { display: flex; gap: 6px; flex-wrap: wrap; }
+    .essay-keys span {
+      font-family: var(--sans);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .essay-cover {
+      width: var(--essay-thumb);
+      height: 72px;
+      object-fit: cover;
+      display: block;
+      background: var(--paper-2);
+      border: 1px solid var(--line-soft);
+    }
+    .essay-more {
+      font-family: var(--sans);
+      color: var(--bronze);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .essay-more::after { content: ' +'; }
+    .essay-details[open] .essay-more::after { content: ' \2212'; }
+    .essay-body {
+      max-width: 760px;
+      margin-left: calc(var(--essay-thumb) + 20px);
+      padding: 4px 8px 28px 8px;
+    }
     .essay-body p { font-size: 0.98rem; font-weight: 300; color: var(--ink-soft); line-height: 1.95; margin-bottom: 20px; }
     .essay-body p.lede { font-size: 1.1rem; line-height: 1.8; color: var(--ink); }
     .essay-body h4 { font-family: var(--serif); font-size: 1.32rem; font-weight: 700; line-height: 1.3; margin: 40px 0 14px; }
@@ -956,6 +1070,19 @@
     .essay-sign { margin-top: 34px; }
     .essay-sign .nm { font-family: var(--serif); font-size: 1.08rem; color: var(--ink); }
     .essay-sign .af { font-size: 0.82rem; font-weight: 300; color: var(--muted); margin-top: 5px; }
+    @media (max-width: 760px) {
+      .essay-list { --essay-thumb: 72px; }
+      .essay-catalog-head { display: none; }
+      .essay-row {
+        grid-template-columns: var(--essay-thumb) minmax(0, 1fr);
+        grid-template-areas: "thumb title" "thumb meta";
+      }
+      .essay-cover { grid-area: thumb; }
+      .essay-meta { grid-area: meta; }
+      .essay-main { grid-area: title; }
+      .essay-more { display: none; }
+      .essay-body { margin-left: 0; }
+    }
 
     /* ═══ LUCID — Format I theme (2026-10-27 spec, applied 2026-10-28) ═══ */
     :root {
@@ -1061,13 +1188,6 @@
       .lb-prog i { background: #46b39c; }
     }
 
-/* First essay (oldest): title only until opened */
-.essay-item.essay-first .essay-details:not([open]) .essay-top,
-.essay-item.essay-first .essay-details:not([open]) .essay-cover,
-.essay-item.essay-first .essay-details:not([open]) .essay-more{display:none}
-.essay-item.essay-title-only .essay-details:not([open]) .essay-top,
-.essay-item.essay-title-only .essay-details:not([open]) .essay-cover,
-.essay-item.essay-title-only .essay-details:not([open]) .essay-more{display:none}
 </style>
 </head>
 <body>
@@ -1448,13 +1568,21 @@
       <div class="eyebrow reveal"><span class="section-no">05</span> 과학 에세이</div>
       <h2 class="section-title reveal">과학 <em>에세이</em></h2>
       <div class="essay-list reveal">
+        <div class="essay-catalog-head" aria-hidden="true">
+          <span>커버</span><span>날짜</span><span>제목 / 키워드</span><span></span>
+        </div>
         <article class="essay-item">
           <details class="essay-details">
             <summary>
-              <div class="essay-top"><span class="essay-date">2026년 12월</span><span class="essay-keys"><span>Terahertz</span><span>Non-Destructive</span><span>Spectroscopy</span><span>6G</span></span></div>
-              <div class="essay-title">보이지 않는 빛, 테라헤르츠가 여는 것들</div>
-              <img class="essay-cover" src="essay_terahertz_v1_20261203.webp" alt="잉크 드로잉: 전자 부품이 든 열린 여행 가방과 접힌 천 더미가 동심원 테라헤르츠 파동 안에 놓여 있다">
-              <span class="essay-more">에세이 읽기</span>
+              <div class="essay-row">
+                <img class="essay-cover" src="essay_terahertz_v1_20261203.webp" alt="잉크 드로잉: 전자 부품이 든 열린 여행 가방과 접힌 천 더미가 동심원 테라헤르츠 파동 안에 놓여 있다">
+                <div class="essay-meta"><span class="essay-date">2026년 12월</span></div>
+                <div class="essay-main">
+                  <div class="essay-title">보이지 않는 빛, 테라헤르츠가 여는 것들</div>
+                  <span class="essay-keys"><span>Terahertz</span><span>Non-Destructive</span><span>Spectroscopy</span><span>6G</span></span>
+                </div>
+                <span class="essay-more">읽기</span>
+              </div>
             </summary>
             <div class="essay-body">
 <p class="lede">테라헤르츠파는 눈으로 볼 수 없고 엑스선처럼 해롭지도 않다. 이 빛은 물질을 통과하면서 그 물질의 진동과 응답을 그대로 싣고 나오며, 그래서 물질에게 말을 거는 빛이라 부를 만하다.</p>
@@ -1470,10 +1598,15 @@
         <article class="essay-item">
           <details class="essay-details">
             <summary>
-              <div class="essay-top"><span class="essay-date">2026년 11월</span><span class="essay-keys"><span>Building-Integrated PV</span><span>Semi-Transparent</span><span>Interface</span><span>City</span></span></div>
-              <div class="essay-title">창문이 발전소가 되는 조건</div>
-              <img class="essay-cover" src="essay_window_power_v1.webp" alt="잉크 드로잉: 딥 틸 태양전지 셀과 회로 선이 그려진 고층 유리 건물 외벽">
-              <span class="essay-more">에세이 읽기</span>
+              <div class="essay-row">
+                <img class="essay-cover" src="essay_window_power_v1.webp" alt="잉크 드로잉: 딥 틸 태양전지 셀과 회로 선이 그려진 고층 유리 건물 외벽">
+                <div class="essay-meta"><span class="essay-date">2026년 11월</span></div>
+                <div class="essay-main">
+                  <div class="essay-title">창문이 발전소가 되는 조건</div>
+                  <span class="essay-keys"><span>Building-Integrated PV</span><span>Semi-Transparent</span><span>Interface</span><span>City</span></span>
+                </div>
+                <span class="essay-more">읽기</span>
+              </div>
             </summary>
             <div class="essay-body">
 <p class="lede">도시에서 비어 있는 가장 넓은 표면은 지붕이 아니라 유리이다. 그러나 창문이 발전소가 되려면 효율 하나의 문제가 아니라, 투명도와 색과 수명과 효율을 동시에 만족시키는 표면의 물리가 필요하다.</p>
@@ -1490,10 +1623,15 @@
         <article class="essay-item">
           <details class="essay-details">
             <summary>
-              <div class="essay-top"><span class="essay-date">2026년 11월</span><span class="essay-keys"><span>Lead-Free</span><span>Tin Perovskite</span><span>Crystallization</span><span>Lone Pair</span></span></div>
-              <div class="essay-title">납 없는 태양전지를 향한 긴 우회로</div>
-              <img class="essay-cover" src="essay_lead_free_v1.webp" alt="잉크 드로잉: 딥 틸 링을 돌아 작은 태양을 향해 굽이치는 우회로">
-              <span class="essay-more">에세이 읽기</span>
+              <div class="essay-row">
+                <img class="essay-cover" src="essay_lead_free_v1.webp" alt="잉크 드로잉: 딥 틸 링을 돌아 작은 태양을 향해 굽이치는 우회로">
+                <div class="essay-meta"><span class="essay-date">2026년 11월</span></div>
+                <div class="essay-main">
+                  <div class="essay-title">납 없는 태양전지를 향한 긴 우회로</div>
+                  <span class="essay-keys"><span>Lead-Free</span><span>Tin Perovskite</span><span>Crystallization</span><span>Lone Pair</span></span>
+                </div>
+                <span class="essay-more">읽기</span>
+              </div>
             </summary>
             <div class="essay-body">
 <p class="lede">페로브스카이트에서 납을 빼는 일은 원소 하나의 대체가 아니다. 결정이 태어나는 순간의 물리를 다시 배우는 일이며, 그래서 이 길은 직선이 아니라 우회로이다.</p>
@@ -1507,13 +1645,18 @@
             </div>
           </details>
         </article>
-        <article class="essay-item essay-title-only">
+        <article class="essay-item">
           <details class="essay-details">
             <summary>
-              <div class="essay-top"><span class="essay-date">2026년 11월</span><span class="essay-keys"><span>Efficiency Record</span><span>Scaling</span><span>Fill Factor</span><span>Module</span></span></div>
-              <div class="essay-title">기록의 그림자: 효율 34퍼센트가 말하지 않는 것</div>
-              <img class="essay-cover" src="essay_record_shadow_v1.webp" alt="잉크 드로잉: 빛나는 작은 기록 셀 아래로 긴 그림자를 드리우는 대면적 태양전지 모듈">
-              <span class="essay-more">에세이 읽기</span>
+              <div class="essay-row">
+                <img class="essay-cover" src="essay_record_shadow_v1.webp" alt="잉크 드로잉: 빛나는 작은 기록 셀 아래로 긴 그림자를 드리우는 대면적 태양전지 모듈">
+                <div class="essay-meta"><span class="essay-date">2026년 11월</span></div>
+                <div class="essay-main">
+                  <div class="essay-title">기록의 그림자: 효율 34퍼센트가 말하지 않는 것</div>
+                  <span class="essay-keys"><span>Efficiency Record</span><span>Scaling</span><span>Fill Factor</span><span>Module</span></span>
+                </div>
+                <span class="essay-more">읽기</span>
+              </div>
             </summary>
             <div class="essay-body">
 <p class="lede">효율 기록은 소재가 도달할 수 있는 상한을 말해 준다. 그러나 모듈의 효율은 그 소재를 얼마나 정직하게 넓은 면적에 펼쳤는지를 말한다. 두 숫자 사이의 간극이야말로 태양전지 연구의 현재 위치이다.</p>
@@ -1528,13 +1671,18 @@
           </details>
         </article>
 
-        <article class="essay-item essay-title-only">
+        <article class="essay-item">
           <details class="essay-details">
             <summary>
-              <div class="essay-top"><span class="essay-date">2026년 11월</span><span class="essay-keys"><span>Fundamental Physics</span><span>Carrier Identity</span><span>Nonradiative Recombination</span><span>Measurement</span></span></div>
-              <div class="essay-title">다시 기초물리로: 기록의 시대가 남긴 질문</div>
-              <img class="essay-cover" src="essay_fundamentals_cover_v1.webp" alt="잉크 드로잉: 흩어지는 기록의 계단이 틸 빛 띠를 따라 온전한 페로브스카이트 격자로 흘러든다">
-              <span class="essay-more">에세이 읽기</span>
+              <div class="essay-row">
+                <img class="essay-cover" src="essay_fundamentals_cover_v1.webp" alt="잉크 드로잉: 흩어지는 기록의 계단이 틸 빛 띠를 따라 온전한 페로브스카이트 격자로 흘러든다">
+                <div class="essay-meta"><span class="essay-date">2026년 11월</span></div>
+                <div class="essay-main">
+                  <div class="essay-title">다시 기초물리로: 기록의 시대가 남긴 질문</div>
+                  <span class="essay-keys"><span>Fundamental Physics</span><span>Carrier Identity</span><span>Nonradiative Recombination</span><span>Measurement</span></span>
+                </div>
+                <span class="essay-more">읽기</span>
+              </div>
             </summary>
             <div class="essay-body">
 <p class="lede">효율 기록의 시대는 두 종류의 질문을 남겼다. 이 물질의 물리가 오래전에 답한 질문과, 아직 아무도 재지 않은 질문이다. 응용의 다음 도약은 최적화의 반복이 아니라, 미뤄 둔 기초 측정을 끝내는 데서 온다.</p>
@@ -1552,13 +1700,18 @@
           </details>
         </article>
 
-        <article class="essay-item essay-first">
+        <article class="essay-item">
           <details class="essay-details">
             <summary>
-              <div class="essay-top"><span class="essay-date">2026년 10월</span><span class="essay-keys"><span>AI Energy</span><span>Watts per Ton</span><span>Neuromorphic Memory</span><span>Polaron</span></span></div>
-              <div class="essay-title">와트와 톤의 시대, Halide Perovskite</div>
-              <img class="essay-cover" src="essay_watts_tons_v1.webp" alt="태양광이 halide perovskite 격자로 들어가고, 격자의 결합이 신경망으로 이어지는 그림">
-              <span class="essay-more">에세이 읽기</span>
+              <div class="essay-row">
+                <img class="essay-cover" src="essay_watts_tons_v1.webp" alt="태양광이 halide perovskite 격자로 들어가고, 격자의 결합이 신경망으로 이어지는 그림">
+                <div class="essay-meta"><span class="essay-date">2026년 10월</span></div>
+                <div class="essay-main">
+                  <div class="essay-title">와트와 톤의 시대, Halide Perovskite</div>
+                  <span class="essay-keys"><span>AI Energy</span><span>Watts per Ton</span><span>Neuromorphic Memory</span><span>Polaron</span></span>
+                </div>
+                <span class="essay-more">읽기</span>
+              </div>
             </summary>
             <div class="essay-body">
 <p class="lede">AI의 통화는 와트와 톤이다. Halide Perovskite (HP)는 두 지표의 환율을 함께 바꾸는 물질 플랫폼이다.</p>
