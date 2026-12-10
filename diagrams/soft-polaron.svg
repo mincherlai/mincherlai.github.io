@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="t1 d1">
+  <title id="t1">Soft Polar Lattice and Polaron Dynamics</title>
+  <desc id="d1">Minimal line diagram of a soft lattice with a dressed carrier (large polaron).</desc>
+  <rect width="640" height="360" fill="#FFFFFF"/>
+  <!-- soft lattice -->
+  <g fill="none" stroke="#2E2E2E" stroke-width="1">
+    <path d="M72 86c38 10 54-18 92-8s52 22 90 8 58-28 96-12 54 26 92 10 50-24 88-6"/>
+    <path d="M72 146c38 10 54-18 92-8s52 22 90 8 58-28 96-12 54 26 92 10 50-24 88-6"/>
+    <path d="M72 206c38 10 54-18 92-8s52 22 90 8 58-28 96-12 54 26 92 10 50-24 88-6"/>
+    <path d="M72 266c38 10 54-18 92-8s52 22 90 8 58-28 96-12 54 26 92 10 50-24 88-6"/>
+    <path d="M120 70v210M200 62v226M280 70v210M360 58v230M440 70v210M520 62v226"/>
+  </g>
+  <!-- polaron cloud -->
+  <circle cx="320" cy="176" r="54" fill="none" stroke="#0E5A50" stroke-width="1"/>
+  <circle cx="320" cy="176" r="28" fill="none" stroke="#0E5A50" stroke-width="0.85" stroke-dasharray="3 3"/>
+  <circle cx="320" cy="176" r="5" fill="#0E5A50"/>
+  <path d="M320 176l78-42" fill="none" stroke="#0E5A50" stroke-width="1" marker-end="url(#a1)"/>
+  <defs>
+    <marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6" fill="none" stroke="#0E5A50" stroke-width="1"/>
+    </marker>
+  </defs>
+  <text x="404" y="128" fill="#2E2E2E" font-family="Georgia, serif" font-size="13">large polaron</text>
+  <text x="72" y="332" fill="#7A7A7A" font-family="system-ui,sans-serif" font-size="12">Soft anharmonic lattice · dressed carrier</text>
+</svg>
