@@ -1,4 +1,4 @@
 {
  "publications": "ok",
- "stats": "HTTPError: HTTP Error 429: Too Many Requests"
+ "stats": "HTTPError: HTTP Error 403: Forbidden"
 }
