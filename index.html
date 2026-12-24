@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr. Min-Cherl JUNG | Innovation Lab for Halide Perovskite Materials</title>
   <meta name="description" content="Innovation Lab for Halide Perovskite Materials — Surface, Interface & Condensed Matter Physics. Dr. Min-Cherl Jung, Global Institute of Future Technology, Shanghai Jiao Tong University." />
-  <meta name="theme-color" content="#f6f4ee" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="canonical" href="https://mincherlai.github.io/" />
   <link rel="alternate" hreflang="ko" href="https://mincherlai.github.io/ko.html" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161511'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%23b08d52'%3EJ%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' fill='%23ffffff' stroke='%230e5a50' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%230e5a50'%3EJ%3C/text%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mincherlai.github.io/" />
   <meta property="og:title" content="Innovation Lab for Halide Perovskite Materials — Dr. Min-Cherl Jung" />
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --paper: #f6f4ee;
@@ -1369,12 +1369,88 @@
       border-radius: 0;
       box-shadow: none;
     }
+
+    /* ─── Audit fixes: contrast, landmarks, fixed-nav scroll offset, Lookbook desktop/mobile ─── */
+    :root, #essays {
+      --muted: #666666;
+      --ivory-mute: #666666;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root, #essays {
+        --muted: #666666;
+        --ivory-mute: #666666;
+      }
+    }
+    .pub-view-btn, .archive-count, .archive-meta, .archive-empty { color: var(--muted); }
+    .essay-keys span { font-size: 0.72rem; }
+    .essay-keys span + span::before { color: var(--muted); }
+    section[id] { scroll-margin-top: 76px; }
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 3000;
+      padding: 10px 16px;
+      background: #0e5a50;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 2px;
+    }
+    .skip-link:not(:focus):not(:focus-visible):not(:active) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+    :where(a, button, summary, input, select):focus-visible {
+      outline: 2px solid #0e5a50;
+      outline-offset: 2px;
+    }
+    .lb-book { height: 700px; }
+    .lb .pg { display: flex; flex-direction: column; padding: 26px 26px 14px; overflow-y: auto; scrollbar-width: thin; }
+    .lb-figpage, .lb-end-plate { flex: 1; min-height: 0; height: auto; }
+    .lb-pno { position: sticky; bottom: 0; display: block; text-align: right; margin-top: auto; padding-top: 8px; background: linear-gradient(transparent, #ffffff 35%); flex-shrink: 0; }
+    .lb .pl .lb-pno { text-align: left; left: auto; }
+    .lb .pr .lb-pno { text-align: right; right: auto; }
+    .lb-end-plate { display: flex; flex-direction: column; justify-content: center; padding: 12px 6px; }
+    .lb-end-plate .lb-cta-btn {
+      align-self: flex-start;
+      margin-top: 18px;
+      padding: 9px 16px;
+      border: 1px solid #0e5a50;
+      background: transparent;
+      color: #0e5a50;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-end-plate .lb-cta-btn:hover { background: #0e5a50; color: #ffffff; }
+    @media (max-width: 767px) {
+      .lb-book { height: auto; min-height: 0; perspective: none; overflow: visible; }
+      .lb .sheet { display: none !important; position: relative !important; inset: auto !important; transform: none !important; margin-bottom: 0; pointer-events: auto !important; }
+      .lb .sheet.is-current { display: block !important; }
+      .lb .face { position: relative !important; transform: none !important; flex-direction: column; height: auto; border-radius: 2px; }
+      .lb .face.back { display: none !important; }
+      .lb .pg { padding: 20px 18px 24px; overflow: visible; }
+      .lb .pg + .pg { border-top: 1px solid #E5E5E5; }
+      .lb-pno { position: static; background: none; margin-top: 12px; padding-top: 0; }
+      .lb-authorpage { position: relative; min-height: 360px; }
+    }
   </style>
 </head>
 <body data-redesign="lucid-origins">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- ════════ NAV ════════ -->
-  <nav>
+  <nav aria-label="Primary">
     <a href="#hero" class="nav-logo">Min-Cherl <em>Jung</em></a>
     <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') !== 'true'); document.body.classList.toggle('nav-open')">☰</button>
     <ul class="nav-links" id="nav-links" onclick="document.body.classList.remove('nav-open'); document.querySelector('.nav-toggle').setAttribute('aria-expanded','false')">
@@ -1389,6 +1465,7 @@
     </ul>
   </nav>
 
+  <main id="main-content">
   <!-- ════════ HERO ════════ -->
   <section id="hero">
     <div class="hero-inner">
@@ -1414,7 +1491,7 @@
       </div>
 
             <div class="hero-stats reveal">
-        <p class="hero-stats-line"><strong>25+</strong> years research · <strong data-stat="publications">74</strong> publications · <strong data-stat="citations">2,432</strong> citations · <strong data-stat="h_index">25</strong> h-index</p>
+        <p class="hero-stats-line"><strong>25+</strong> years research · <strong data-stat="publications">73</strong> publications · <strong data-stat="citations">2,438</strong> citations · <strong data-stat="h_index">25</strong> h-index</p>
       </div>
     </div>
   </section>
@@ -1425,7 +1502,7 @@
       <div class="reveal">
         <div class="eyebrow"><span class="section-no">01</span> Principal investigator</div>
         <div class="pi-head">
-          <img src="jung-2026.webp" class="person-avatar pi-avatar" width="96" height="96" alt="Dr. Min-Cherl Jung" />
+          <img src="jung-2026.webp" class="person-avatar pi-avatar" width="96" height="96" loading="lazy" decoding="async" alt="Dr. Min-Cherl Jung" />
           <h2 class="section-title">Dr. Min-Cherl <em>Jung</em></h2>
         </div>
         <div class="about-tags">
@@ -1489,7 +1566,7 @@
       <div class="research-list">
         <div class="research-item reveal">
           <div class="research-index">I.</div>
-          <div class="research-visual"><img src="assets/images/research-pillar-1-lattice.jpg" alt="Isometric schematic of a soft halide perovskite octahedral lattice with a localized polaronic distortion field" loading="lazy" decoding="async" /></div>
+          <div class="research-visual"><img src="assets/images/research-pillar-1-lattice.jpg" alt="Isometric schematic of a soft halide perovskite octahedral lattice with a localized polaronic distortion field" loading="lazy" decoding="async" width="1200" height="900" /></div>
           <div>
             <div class="research-title">Soft Anharmonic Lattice &amp; Polaron Physics</div>
             <p class="research-text">
@@ -1499,7 +1576,7 @@
         </div>
         <div class="research-item reveal">
           <div class="research-index">II.</div>
-          <div class="research-visual"><img src="assets/images/research-pillar-3-thz.jpg" alt="Single-cycle terahertz pulse transmitting through a polycrystalline halide perovskite thin film and emerging with damped phonon oscillations" loading="lazy" decoding="async" /></div>
+          <div class="research-visual"><img src="assets/images/research-pillar-3-thz.jpg" alt="Single-cycle terahertz pulse transmitting through a polycrystalline halide perovskite thin film and emerging with damped phonon oscillations" loading="lazy" decoding="async" width="1200" height="900" /></div>
           <div>
             <div class="research-title">Defect- and Interface-Created Phonons for Non-Contact THz Metrology</div>
             <p class="research-text">
@@ -1509,7 +1586,7 @@
         </div>
         <div class="research-item reveal">
           <div class="research-index">III.</div>
-          <div class="research-visual"><img src="assets/images/research-pillar-2-interface.jpg" alt="Cutaway schematic of a halide perovskite heterointerface probed by synchrotron soft X-rays and a hemispherical photoelectron analyzer" loading="lazy" decoding="async" /></div>
+          <div class="research-visual"><img src="assets/images/research-pillar-2-interface.jpg" alt="Cutaway schematic of a halide perovskite heterointerface probed by synchrotron soft X-rays and a hemispherical photoelectron analyzer" loading="lazy" decoding="async" width="1200" height="900" /></div>
           <div>
             <div class="research-title">Atomic-Scale Operando Surface &amp; Interface Dynamics</div>
             <p class="research-text">
@@ -1542,8 +1619,8 @@
 
       
       <div class="pub-view-toggle reveal" role="tablist" aria-label="Publications view">
-        <button type="button" class="pub-view-btn is-active" role="tab" aria-selected="true" data-pub-view="lookbook">Editorial Lookbook</button>
-        <button type="button" class="pub-view-btn" role="tab" aria-selected="false" data-pub-view="archive">Complete Archive (74)</button>
+        <button type="button" class="pub-view-btn is-active" role="tab" aria-selected="true" aria-controls="lookbookPanel" id="tabLookbook" data-pub-view="lookbook">Editorial Lookbook</button>
+        <button type="button" class="pub-view-btn" role="tab" aria-selected="false" aria-controls="archivePanel" id="tabArchive" data-pub-view="archive">Complete Archive (<span data-stat="publications">73</span>)</button>
       </div>
 
       <div class="pub-view-panel" data-pub-panel="lookbook" id="lookbookPanel">
@@ -1556,6 +1633,78 @@
         </div>
         <div class="lb-prog"><i id="lbBar"></i></div>
         <div class="lb-fallback"><div class="pub-list"><a class="pub-item" href="https://doi.org/10.1002/adma.75413" target="_blank" rel="noopener"><div class="pub-year">2026</div><div><div class="pub-title">Pathway Engineering Enables Durable Iridium‐Free Acidic Water Oxidation</div><div class="pub-foot"><span class="pub-journal">Advanced Materials</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.3390/nano16171072" target="_blank" rel="noopener"><div class="pub-year">2026</div><div><div class="pub-title">Terahertz Time-Domain Spectroscopy as a Defect Fingerprinting Tool for Halide Perovskite Solar Cells: Toward a Universal Framework</div><div class="pub-foot"><span class="pub-journal">Nanomaterials</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1016/j.apsusc.2026.166846" target="_blank" rel="noopener"><div class="pub-year">2026</div><div><div class="pub-title">Atomic-scale evidence of Sb interdiffusion driving irreversible surface phase transition in MA<sub>3</sub>Sb<sub>2</sub>I<sub>9</sub> lead-free perovskites</div><div class="pub-foot"><span class="pub-journal">Applied Surface Science</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1039/d6nr02988d" target="_blank" rel="noopener"><div class="pub-year">2026</div><div><div class="pub-title">Real-time atomic force microscopy visualization of humidity-induced surface reconstruction on MAPbBr<sub>3</sub> hybrid perovskites</div><div class="pub-foot"><span class="pub-journal">Nanoscale</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1002/smsc.202300186" target="_blank" rel="noopener"><div class="pub-year">2024</div><div><div class="pub-title">THz‐Wave Absorption Properties of Organic–Inorganic Hybrid Perovskite Materials: A New Candidate for THz Sensors</div><div class="pub-foot"><span class="pub-journal">Small Science</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1016/j.mtphys.2022.100960" target="_blank" rel="noopener"><div class="pub-year">2023</div><div><div class="pub-title">Predicted THz-wave absorption properties observed in all-inorganic perovskite CsPbI<sub>3</sub> thin films: Integrity at the grain boundary</div><div class="pub-foot"><span class="pub-journal">Materials Today Physics</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.3389/fchem.2022.1054197" target="_blank" rel="noopener"><div class="pub-year">2022</div><div><div class="pub-title">Editorial: Light manipulation in novel functional materials and waveguide structures</div><div class="pub-foot"><span class="pub-journal">Frontiers in Chemistry</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1039/d2ta04705e" target="_blank" rel="noopener"><div class="pub-year">2022</div><div><div class="pub-title">Chain aggregation dictates bimolecular charge recombination and fill factor of all-polymer blend solar cells</div><div class="pub-foot"><span class="pub-journal">Journal of Materials Chemistry A</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.35848/1882-0786/ac36b2" target="_blank" rel="noopener"><div class="pub-year">2021</div><div><div class="pub-title">Correlation of THz-wave absorption properties by different halogen elements in FAPb(Br, I)-based hybrid perovskite thin films</div><div class="pub-foot"><span class="pub-journal">Applied Physics Express</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1038/s41427-021-00343-7" target="_blank" rel="noopener"><div class="pub-year">2021</div><div><div class="pub-title">Unusual terahertz-wave absorptions in δ/α-mixed-phase FAPbI<sub>3</sub> single crystals: interfacial phonon vibration modes</div><div class="pub-foot"><span class="pub-journal">NPG Asia Materials</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.3389/fchem.2021.753141" target="_blank" rel="noopener"><div class="pub-year">2021</div><div><div class="pub-title">Terahertz Wave Absorption Property of all Mixed Organic–Inorganic Hybrid Perovskite Thin Film MA(Sn, Pb)(Br, I)<sub>3</sub> Fabricated by Sequential Vacuum Evaporation Method</div><div class="pub-foot"><span class="pub-journal">Frontiers in Chemistry</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1002/adfm.202105542" target="_blank" rel="noopener"><div class="pub-year">2021</div><div><div class="pub-title">Self‐Assembled Perovskite Nanoislands on CH<sub>3</sub>NH<sub>3</sub>PbI<sub>3</sub> Cuboid Single Crystals by Energetic Surface Engineering</div><div class="pub-foot"><span class="pub-journal">Advanced Functional Materials</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1016/j.apsusc.2020.148536" target="_blank" rel="noopener"><div class="pub-year">2021</div><div><div class="pub-title">Bias effect on surface chemical states of CH<sub>3</sub>NH<sub>3</sub>PbBr<sub>3</sub> hybrid perovskite single crystal: Decreasing CH<sub>3</sub>NH<sub>2</sub> molecular defect</div><div class="pub-foot"><span class="pub-journal">Applied Surface Science</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.3390/en13164250" target="_blank" rel="noopener"><div class="pub-year">2020</div><div><div class="pub-title">Halide Perovskite Single Crystals: Optoelectronic Applications and Strategical Approaches</div><div class="pub-foot"><span class="pub-journal">Energies</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1021/acs.macromol.0c00623" target="_blank" rel="noopener"><div class="pub-year">2020</div><div><div class="pub-title">Enhancement of Short-Range Ordering of Low-Bandgap Donor–Acceptor Conjugated Polymer in Polymer/Polymer Blend Films</div><div class="pub-foot"><span class="pub-journal">Macromolecules</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1038/s41427-020-0235-6" target="_blank" rel="noopener"><div class="pub-year">2020</div><div><div class="pub-title">Unique phonon modes of a CH<sub>3</sub>NH<sub>3</sub>PbBr<sub>3</sub> hybrid perovskite film without the influence of defect structures: an attempt toward a novel THz-based application</div><div class="pub-foot"><span class="pub-journal">NPG Asia Materials</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.3390/nano10071253" target="_blank" rel="noopener"><div class="pub-year">2020</div><div><div class="pub-title">Surface Degradation Mechanism on CH<sub>3</sub>NH<sub>3</sub>PbBr<sub>3</sub> Hybrid Perovskite Single Crystal by a Grazing E-Beam Irradiation</div><div class="pub-foot"><span class="pub-journal">Nanomaterials</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.3390/nano10040721" target="_blank" rel="noopener"><div class="pub-year">2020</div><div><div class="pub-title">Strong Linear Correlation between CH<sub>3</sub>NH<sub>2</sub> Molecular Defect and THz-Wave Absorption in CH<sub>3</sub>NH<sub>3</sub>PbI<sub>3</sub> Hybrid Perovskite Thin Film</div><div class="pub-foot"><span class="pub-journal">Nanomaterials</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1038/s41598-019-47252-y" target="_blank" rel="noopener"><div class="pub-year">2019</div><div><div class="pub-title">Clean interface without any intermixed state between ultra-thin P3 polymer and CH<sub>3</sub>NH<sub>3</sub>PbI<sub>3</sub> hybrid perovskite thin film</div><div class="pub-foot"><span class="pub-journal">Scientific Reports</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1038/s41598-019-42359-8" target="_blank" rel="noopener"><div class="pub-year">2019</div><div><div class="pub-title">Significant THz absorption in CH<sub>3</sub>NH<sub>2</sub> molecular defect-incorporated organic-inorganic hybrid perovskite thin film</div><div class="pub-foot"><span class="pub-journal">Scientific Reports</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1016/j.orgel.2019.03.016" target="_blank" rel="noopener"><div class="pub-year">2019</div><div><div class="pub-title">An origin of the irreproducibility of hole injection barrier from Au top-contact electrodes and its influence on device performance in top-contact organic field-effect transistors</div><div class="pub-foot"><span class="pub-journal">Organic Electronics</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.7567/1882-0786/ab0eec" target="_blank" rel="noopener"><div class="pub-year">2019</div><div><div class="pub-title">Significant THz-wave absorption property in mixed δ- and α-FAPbI<sub>3</sub> hybrid perovskite flexible thin film formed by sequential vacuum evaporation</div><div class="pub-foot"><span class="pub-journal">Applied Physics Express</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.7567/1882-0786/aaf0ac" target="_blank" rel="noopener"><div class="pub-year">2019</div><div><div class="pub-title">Formation of CH<sub>3</sub>NH<sub>2</sub>-incorporated intermediate state in CH<sub>3</sub>NH<sub>3</sub>PbI<sub>3</sub> hybrid perovskite thin film formed by sequential vacuum evaporation</div><div class="pub-foot"><span class="pub-journal">Applied Physics Express</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.3389/fenrg.2018.00128" target="_blank" rel="noopener"><div class="pub-year">2018</div><div><div class="pub-title">Comprehensive Understanding and Controlling the Defect Structures: An Effective Approach for Organic-Inorganic Hybrid Perovskite-Based Solar-Cell Application</div><div class="pub-foot"><span class="pub-journal">Frontiers in Energy Research</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1021/acs.jpclett.8b00494" target="_blank" rel="noopener"><div class="pub-year">2018</div><div><div class="pub-title">Surface Instability of Sn-Based Hybrid Perovskite Thin Film, CH<sub>3</sub>NH<sub>3</sub>SnI<sub>3</sub>: The Origin of Its Material Instability</div><div class="pub-foot"><span class="pub-journal">The Journal of Physical Chemistry Letters</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1016/j.orgel.2017.10.006" target="_blank" rel="noopener"><div class="pub-year">2018</div><div><div class="pub-title">Diffusion and influence on photovoltaic characteristics of p-type dopants in organic photovoltaics for energy harvesting from blue-light</div><div class="pub-foot"><span class="pub-journal">Organic Electronics</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1016/j.orgel.2016.01.018" target="_blank" rel="noopener"><div class="pub-year">2016</div><div><div class="pub-title">Dopant interdiffusion effects in n-i-p structured spiro-OMeTAD hole transport layer of organometal halide perovskite solar cells</div><div class="pub-foot"><span class="pub-journal">Organic Electronics: physics, materials, applications</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1039/c5ra21291j" target="_blank" rel="noopener"><div class="pub-year">2016</div><div><div class="pub-title">Properties and solar cell applications of Pb-free perovskite films formed by vapor deposition</div><div class="pub-foot"><span class="pub-journal">RSC Advances</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1063/1.4941994" target="_blank" rel="noopener"><div class="pub-year">2016</div><div><div class="pub-title">The presence of CH<sub>3</sub>NH<sub>2</sub> neutral species in organometal halide perovskite films</div><div class="pub-foot"><span class="pub-journal">Applied Physics Letters</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1038/srep38663" target="_blank" rel="noopener"><div class="pub-year">2016</div><div><div class="pub-title">Two different phase-change origins with chemical-and structural-phase-changes in C doped (1.5 wt.%) In<sub>3</sub>Sb<sub>1</sub>Te<sub>2</sub></div><div class="pub-foot"><span class="pub-journal">Scientific Reports</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1021/am507528e" target="_blank" rel="noopener"><div class="pub-year">2015</div><div><div class="pub-title">Flat-Lying Semiconductor-Insulator Interfacial Layer in DNTT Thin Films</div><div class="pub-foot"><span class="pub-journal">Acs Applied Materials &amp; Interfaces</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1021/cm5041997" target="_blank" rel="noopener"><div class="pub-year">2015</div><div><div class="pub-title">Influence of Air Annealing on High Efficiency Planar Structure Perovskite Solar Cells</div><div class="pub-foot"><span class="pub-journal">Chemistry of Materials</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1039/c4tc02251c" target="_blank" rel="noopener"><div class="pub-year">2015</div><div><div class="pub-title">Mixed interlayers at the interface between PEDOT:PSS and conjugated polymers provide charge transport control</div><div class="pub-foot"><span class="pub-journal">Journal of Materials Chemistry C</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1063/1.4928576" target="_blank" rel="noopener"><div class="pub-year">2015</div><div><div class="pub-title">Observations on Si-based micro-clusters embedded in TaN thin film deposited by co-sputtering with oxygen contamination</div><div class="pub-foot"><span class="pub-journal">AIP Advances</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1038/srep09863" target="_blank" rel="noopener"><div class="pub-year">2015</div><div><div class="pub-title">Substantial improvement of perovskite solar cells stability by pinhole-free hole transport layer with doping engineering</div><div class="pub-foot"><span class="pub-journal">Scientific Reports</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1116/1.4904063" target="_blank" rel="noopener"><div class="pub-year">2015</div><div><div class="pub-title">Ultrathin polycrystalline 6,13-bis(triisopropylsilylethynyl)-pentacene films</div><div class="pub-foot"><span class="pub-journal">Journal of Vacuum Science and Technology A: Vacuum, Surfaces and Films</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1016/j.cap.2014.08.014" target="_blank" rel="noopener"><div class="pub-year">2014</div><div><div class="pub-title">Effects of carbon doping on chemical states of amorphous Ge<sub>2</sub>Sb<sub>2</sub>Te<sub>5</sub>, measured with synchrotron radiation</div><div class="pub-foot"><span class="pub-journal">Current Applied Physics</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1016/j.orgel.2014.01.002" target="_blank" rel="noopener"><div class="pub-year">2014</div><div><div class="pub-title">Electrical and optical properties of transparent flexible electrodes: Effects of UV ozone and oxygen plasma treatments</div><div class="pub-foot"><span class="pub-journal">Organic Electronics</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1016/j.apsusc.2013.12.096" target="_blank" rel="noopener"><div class="pub-year">2014</div><div><div class="pub-title">Observation of chemical separation of In<sub>3</sub>Sb<sub>1</sub>Te<sub>2</sub> thin film during phase transition</div><div class="pub-foot"><span class="pub-journal">Applied Surface Science</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1038/srep04702" target="_blank" rel="noopener"><div class="pub-year">2014</div><div><div class="pub-title">Only the chemical state of Indium changes in Mn-doped In<sub>3</sub>Sb<sub>1</sub>Te<sub>2</sub> (Mn: 10 at.%) during multi-level resistance changes</div><div class="pub-foot"><span class="pub-journal">Scientific Reports</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1002/pssa.201330611" target="_blank" rel="noopener"><div class="pub-year">2014</div><div><div class="pub-title">Reliability improvement of bulk-heterojunction organic solar cell by using reduced graphene oxide as hole-transport layer</div><div class="pub-foot"><span class="pub-journal">Physica Status Solidi a-Applications and Materials Science</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1103/physrevlett.110.036801" target="_blank" rel="noopener"><div class="pub-year">2013</div><div><div class="pub-title">Self-Assembled Nanowires with Giant Rashba Split Bands</div><div class="pub-foot"><span class="pub-journal">Physical Review Letters</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1021/cm303075m" target="_blank" rel="noopener"><div class="pub-year">2012</div><div><div class="pub-title">Hybrid Heterocycle-Containing Electron-Transport Materials Synthesized by Regioselective Suzuki Cross-Coupling Reactions for Highly Efficient Phosphorescent OLEDs with Unprecedented Low Operating Voltage</div><div class="pub-foot"><span class="pub-journal">Chemistry of Materials</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1063/1.3609265" target="_blank" rel="noopener"><div class="pub-year">2011</div><div><div class="pub-title">Characterization of Fe-doped In-Sb-Te (Fe: 10 at.%) material with individual electrical-phase-change and magnetic properties</div><div class="pub-foot"><span class="pub-journal">Aip Advances</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1179/174367510x12753884125442" target="_blank" rel="noopener"><div class="pub-year">2011</div><div><div class="pub-title">Chemical bonding structures of silicon oxynitride films grown by ionised N<sub>2</sub> and pure O<sub>2</sub> gas mixtures at low temperature</div><div class="pub-foot"><span class="pub-journal">Advances in Applied Ceramics</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1063/1.3641475" target="_blank" rel="noopener"><div class="pub-year">2011</div><div><div class="pub-title">Chemical states and photoluminescence of Si0.3Ge0.7-nitride film formed by N<sub>2</sub><sup>+</sup> gas</div><div class="pub-foot"><span class="pub-journal">Applied Physics Letters</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1016/j.cap.2010.11.036" target="_blank" rel="noopener"><div class="pub-year">2011</div><div><div class="pub-title">Nitrogen contribution to N-doped GeTe (N: 8.4 at.%) in the structural phase transition</div><div class="pub-foot"><span class="pub-journal">Current Applied Physics</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1063/1.3583665" target="_blank" rel="noopener"><div class="pub-year">2011</div><div><div class="pub-title">The trapping of N<sub>2</sub> molecules and the reduction in its bonding length in Ge(001) due to N<sub>2</sub><sup>+</sup> ion implantation</div><div class="pub-foot"><span class="pub-journal">Journal of Applied Physics</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1016/j.cap.2010.04.004" target="_blank" rel="noopener"><div class="pub-year">2010</div><div><div class="pub-title">Chemical states of Bi-doped GeTe (Bi: 6 at.%) thin film in structural phase transition investigated by synchrotron X-ray photoelectron spectroscopy</div><div class="pub-foot"><span class="pub-journal">Current Applied Physics</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1016/j.tsf.2010.02.013" target="_blank" rel="noopener"><div class="pub-year">2010</div><div><div class="pub-title">High-resolution X-ray photoelectron spectroscopy study of InTe thin film in structural phase transition from amorphous to crystalline phase</div><div class="pub-foot"><span class="pub-journal">Thin Solid Films</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1016/j.tsf.2010.06.045" target="_blank" rel="noopener"><div class="pub-year">2010</div><div><div class="pub-title">Spontaneous formation of Ge nanocrystals with the capping layer of Si<sub>3</sub>N<sub>4</sub> by N<sub>2</sub><sup>+</sup> implantation and rapid thermal annealing</div><div class="pub-foot"><span class="pub-journal">Thin Solid Films</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1088/0953-8984/22/4/045005" target="_blank" rel="noopener"><div class="pub-year">2010</div><div><div class="pub-title">Surface property change of graphene using nitrogen ion</div><div class="pub-foot"><span class="pub-journal">Journal of Physics: Condensed Matter</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1143/jjap.49.072601" target="_blank" rel="noopener"><div class="pub-year">2010</div><div><div class="pub-title">Synchrotron-Based X-ray Spectroscopic Investigation of Nitrogen-Doped Ge-Bi (8.4 at. %)-Te Thin Films during the Amorphous-to-Crystalline Structural Phase Transition</div><div class="pub-foot"><span class="pub-journal">Japanese Journal of Applied Physics</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1016/j.tsf.2009.10.028" target="_blank" rel="noopener"><div class="pub-year">2010</div><div><div class="pub-title">Temperature-dependent high-resolution X-ray photoelectron spectroscopic study on Ge<sub>1</sub>Sb<sub>2</sub>Te<sub>4</sub></div><div class="pub-foot"><span class="pub-journal">Thin Solid Films</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1088/0268-1242/24/10/105025" target="_blank" rel="noopener"><div class="pub-year">2009</div><div><div class="pub-title">Spectromicroscopic investigation of lateral-type Ge<sub>2</sub>Sb<sub>2</sub>Te<sub>5</sub> device failure</div><div class="pub-foot"><span class="pub-journal">Semiconductor Science and Technology</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1109/tmag.2009.2018896" target="_blank" rel="noopener"><div class="pub-year">2009</div><div><div class="pub-title">Synchrotron-Radiation Study of Valence States and Electronic Structures of AgNi<sub>1</sub>-xCoxO<sub>2</sub> Delafossite Oxides</div><div class="pub-foot"><span class="pub-journal">IEEE Transactions on Magnetics</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1063/1.2990766" target="_blank" rel="noopener"><div class="pub-year">2008</div><div><div class="pub-title">Chemical state and atomic structure of Ge<sub>2</sub>Sb<sub>2</sub>Te<sub>5</sub> system for nonvolatile phase-change random access memory</div><div class="pub-foot"><span class="pub-journal">Journal of Applied Physics</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1140/epjb/e2008-00400-x" target="_blank" rel="noopener"><div class="pub-year">2008</div><div><div class="pub-title">Chemical states of GeTe thin-film during structural phase-change by annealing in ultra-high vacuum</div><div class="pub-foot"><span class="pub-journal">European Physical Journal B</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1063/1.2959730" target="_blank" rel="noopener"><div class="pub-year">2008</div><div><div class="pub-title">Effect of indium on phase-change characteristics and local chemical states of In-Ge-Sb-Te alloys</div><div class="pub-foot"><span class="pub-journal">Applied Physics Letters</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1063/1.2938038" target="_blank" rel="noopener"><div class="pub-year">2008</div><div><div class="pub-title">Investigation of electronic structure of amorphous, metastable, and stable phases of Ge<sub>1</sub>Sb<sub>2</sub>Te<sub>4</sub> film by high-resolution x-ray photoemission spectroscopy</div><div class="pub-foot"><span class="pub-journal">Applied Physics Letters</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1002/adma.200800742" target="_blank" rel="noopener"><div class="pub-year">2008</div><div><div class="pub-title">Scanning Photoemission Microscopy of Graphene Sheets on SiO<sub>2</sub></div><div class="pub-foot"><span class="pub-journal">Advanced Materials</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1063/1.2783483" target="_blank" rel="noopener"><div class="pub-year">2007</div><div><div class="pub-title">Chemical phase transitions of a Si oxide film on SiC by MeV electron beam irradiation</div><div class="pub-foot"><span class="pub-journal">Applied Physics Letters</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1063/1.2773959" target="_blank" rel="noopener"><div class="pub-year">2007</div><div><div class="pub-title">Ge nitride formation in n-doped amorphous Ge<sub>2</sub>Sb<sub>2</sub>Te<sub>5</sub></div><div class="pub-foot"><span class="pub-journal">Applied Physics Letters</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1063/1.2433704" target="_blank" rel="noopener"><div class="pub-year">2007</div><div><div class="pub-title">Photoelectron spectrum from a thin organic layer exposed to intense x rays</div><div class="pub-foot"><span class="pub-journal">Journal of Applied Physics</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1016/j.susc.2006.10.033" target="_blank" rel="noopener"><div class="pub-year">2007</div><div><div class="pub-title">Thermal decomposition of ethylene on Si(111): Formation of the Si(111)√3 × √3: carbon structure</div><div class="pub-foot"><span class="pub-journal">Surface Science</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1103/physrevb.76.195122" target="_blank" rel="noopener"><div class="pub-year">2007</div><div><div class="pub-title">Valence and spin states in delafossite AgNiO<sub>2</sub> and the frustrated Jahn-Teller system ANiO<sub>2</sub> (A=Li,Na)</div><div class="pub-foot"><span class="pub-journal">Physical Review B</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1063/1.2713206" target="_blank" rel="noopener"><div class="pub-year">2007</div><div><div class="pub-title">Valence states of transition-metal ions in cubic perovskites SrMn<sub>1</sub>-xFexO<sub>3</sub></div><div class="pub-foot"><span class="pub-journal">Journal of Applied Physics</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1063/1.2335825" target="_blank" rel="noopener"><div class="pub-year">2006</div><div><div class="pub-title">Degradation mechanism of organic light-emitting device investigated by scanning photoelectron microscopy coupled with peel-off technique</div><div class="pub-foot"><span class="pub-journal">Applied Physics Letters</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1063/1.2236216" target="_blank" rel="noopener"><div class="pub-year">2006</div><div><div class="pub-title">High-resolution x-ray photoelectron spectroscopy on oxygen-free amorphous Ge<sub>2</sub>Sb<sub>2</sub>Te<sub>5</sub></div><div class="pub-foot"><span class="pub-journal">Applied Physics Letters</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1063/1.2408660" target="_blank" rel="noopener"><div class="pub-year">2006</div><div><div class="pub-title">Observation of molecular nitrogen in N-doped Ge<sub>2</sub>Sb<sub>2</sub>Te<sub>5</sub></div><div class="pub-foot"><span class="pub-journal">Applied Physics Letters</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1143/jjap.43.1127" target="_blank" rel="noopener"><div class="pub-year">2004</div><div><div class="pub-title">Chemical and structural stabilities of SiNₓ nano-scale islands formed by ionized N<sub>2</sub> gas at room temperature</div><div class="pub-foot"><span class="pub-journal">Japanese Journal of Applied Physics</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1063/1.1564632" target="_blank" rel="noopener"><div class="pub-year">2003</div><div><div class="pub-title">Color variation of ZnGa<sub>2</sub>O<sub>4</sub> phosphor by reduction-oxidation processes</div><div class="pub-foot"><span class="pub-journal">Applied Physics Letters</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
+          <a class="pub-item" href="https://doi.org/10.1063/1.1579124" target="_blank" rel="noopener"><div class="pub-year">2003</div><div><div class="pub-title">Nanostructured silicon formations as a result of ionized N<sub>2</sub> gas reactions on silicon with native oxide layers</div><div class="pub-foot"><span class="pub-journal">Applied Physics Letters</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a></div></div></a>
           <a class="pub-item" href="https://doi.org/10.3390/nano16171072" target="_blank" rel="noopener"><div class="pub-year">2026</div><div><div class="pub-title">Terahertz Time-Domain Spectroscopy as a Defect Fingerprinting Tool for Halide Perovskite Solar Cells: Toward a Universal Framework</div><div class="pub-foot"><span class="pub-journal">Nanomaterials</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
           <a class="pub-item" href="https://doi.org/10.1016/j.apsusc.2026.166846" target="_blank" rel="noopener"><div class="pub-year">2026</div><div><div class="pub-title">Atomic-scale evidence of Sb interdiffusion driving irreversible surface phase transition in MA<sub>3</sub>Sb<sub>2</sub>I<sub>9</sub> lead-free perovskites</div><div class="pub-foot"><span class="pub-journal">Applied Surface Science</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
           <a class="pub-item" href="https://doi.org/10.1002/smsc.202300186" target="_blank" rel="noopener"><div class="pub-year">2024</div><div><div class="pub-title">THz‐Wave Absorption Properties of Organic–Inorganic Hybrid Perovskite Materials: A New Candidate for THz Sensors</div><div class="pub-foot"><span class="pub-journal">Small Science</span><span class="pub-doi"><span>DOI ↗</span></span></div></div></a>
@@ -1668,7 +1817,7 @@
         <div class="pub-year">2026</div>
         <div>
           <div class="pub-title"><a class="pub-title-link" href="https://arxiv.org/abs/2608.28104" target="_blank" rel="noopener">Band-like Carriers in a Soft, Anharmonic Lattice: Lead-Halide Perovskites</a></div>
-          <div class="pub-authors">Young Mi Lee, Inhee Maeng, Jinwoo Park, Seung-Jae Oh, Min-Cherl Jung*</div>
+          <div class="pub-authors">Young Mi Lee, Inhee Maeng, Jinwoo Park, Seung Jae Oh, Min-Cherl Jung*</div>
           <div class="pub-blurb">A review resolving the dichotomy of band-like transport in a soft, anharmonic lattice — from the Pb 6<em>s</em><sup>2</sup> lone pair to large polarons, defect tolerance and the T<sup>−3/2</sup> mobility law — with seven open questions and the measurements needed to settle them.</div>
           <details class="pub-detail">
             <summary>Detailed summary</summary>
@@ -1706,7 +1855,7 @@
       </p>
       <div class="people-grid">
         <div class="person">
-          <img src="photo2.jpg" class="person-avatar" alt="Dr. Min-Cherl Jung" />
+          <img src="photo2.jpg" class="person-avatar" width="96" height="96" loading="lazy" decoding="async" alt="Dr. Min-Cherl Jung" />
           <div class="person-name">Dr. Min-Cherl Jung</div>
           <div class="person-role">Principal investigator</div>
           <div class="person-affil">Associate Professor (Research)</div>
@@ -1769,7 +1918,7 @@
           <details class="essay-details">
             <summary>
               <div class="essay-row">
-                <img class="essay-cover" src="assets/images/essay-02-polaron-cover.jpg" alt="Minimalist emblem of a femtosecond probe pulse striking a single perovskite octahedron and generating Bragg spots with diffuse scattering arcs">
+                <img class="essay-cover" width="96" height="72" loading="lazy" decoding="async" src="assets/images/essay-02-polaron-cover.jpg" alt="Minimalist emblem of a femtosecond probe pulse striking a single perovskite octahedron and generating Bragg spots with diffuse scattering arcs">
                 <div class="essay-meta"><span class="essay-date">Dec 2026</span></div>
                 <div class="essay-main">
                   <div class="essay-title">Watching a Polaron Form: What Ultrafast Structural Probes Actually Establish</div>
@@ -1794,7 +1943,7 @@
           <details class="essay-details">
             <summary>
               <div class="essay-row">
-                <img class="essay-cover" src="assets/images/essay-06-humidity-afm-cover.jpg" alt="Minimalist emblem of an AFM cantilever tip above a stepped crystal surface with a deep teal hydration ripple">
+                <img class="essay-cover" width="96" height="72" loading="lazy" decoding="async" src="assets/images/essay-06-humidity-afm-cover.jpg" alt="Minimalist emblem of an AFM cantilever tip above a stepped crystal surface with a deep teal hydration ripple">
                 <div class="essay-meta"><span class="essay-date">Dec 2026</span></div>
                 <div class="essay-main">
                   <div class="essay-title">A Single Breath of Humidity: Watching a Perovskite Surface Reconstruct in Real Time</div>
@@ -1819,7 +1968,7 @@
           <details class="essay-details">
             <summary>
               <div class="essay-row">
-                <img class="essay-cover" src="assets/images/essay-01-softness-cover.jpg" alt="Minimalist schematic of a tilted halide perovskite octahedron framed by a deep teal phonon wave ring">
+                <img class="essay-cover" width="96" height="72" loading="lazy" decoding="async" src="assets/images/essay-01-softness-cover.jpg" alt="Minimalist schematic of a tilted halide perovskite octahedron framed by a deep teal phonon wave ring">
                 <div class="essay-meta"><span class="essay-date">Dec 2026</span></div>
                 <div class="essay-main">
                   <div class="essay-title">Softness Is Not Fragility: How a Fluctuating Lattice Protects Band-Like Electrons</div>
@@ -1844,7 +1993,7 @@
           <details class="essay-details">
             <summary>
               <div class="essay-row">
-                <img class="essay-cover" src="essay_terahertz_v1_20261203.webp" alt="Ink drawing: an open suitcase of electronic parts and a folded stack of cloth sit inside concentric terahertz rings">
+                <img class="essay-cover" width="96" height="72" loading="lazy" decoding="async" src="essay_terahertz_v1_20261203.webp" alt="Ink drawing: an open suitcase of electronic parts and a folded stack of cloth sit inside concentric terahertz rings">
                 <div class="essay-meta"><span class="essay-date">Dec 2026</span></div>
                 <div class="essay-main">
                   <div class="essay-title">The Light We Cannot See: What Terahertz Opens</div>
@@ -1867,7 +2016,7 @@
           <details class="essay-details">
             <summary>
               <div class="essay-row">
-                <img class="essay-cover" src="essay_window_power_v1.webp" alt="Ink drawing: a tall glass building facade with deep teal solar window cells and circuit traces">
+                <img class="essay-cover" width="96" height="72" loading="lazy" decoding="async" src="essay_window_power_v1.webp" alt="Ink drawing: a tall glass building facade with deep teal solar window cells and circuit traces">
                 <div class="essay-meta"><span class="essay-date">Nov 2026</span></div>
                 <div class="essay-main">
                   <div class="essay-title">The Conditions under Which a Window Becomes a Power Plant</div>
@@ -1880,7 +2029,7 @@
 <p class="lede">In a city, the largest empty surface is not the roof but the glass. For a window to become a power plant, what is needed is not efficiency alone but the physics of a surface that satisfies transparency, colour, lifetime and efficiency at the same time.</p>
 <p>The map of photovoltaics has long been drawn on empty land. Desert plants and panels in open fields were its protagonists, and the city remained a place that only consumes electricity. Count the total surface a city owns, however, and the story changes. The glass facades of tall buildings are far larger than any south-facing roof, and that glass receives light all day while doing nothing. The idea of the generating window, of building-integrated photovoltaics, is an attempt to turn this idle surface into an asset of the city.</p>
 <p>The technical core is semi-transparency. A window must be a device that produces light's electricity and at the same time admits light. Make the absorbing layer thin and light passes but current falls. Make it thick and generation rises but the window darkens. Onto this comes the problem of colour. What architecture demands is not an efficiency curve but a neutral colour and a uniform appearance to the eye, since a tinted window changes the impression of the whole building. Designing which part of the spectrum is converted into electricity and which part is let through is, at once, designing colour. This is why selective absorbers, which transmit the visible and harvest only the ultraviolet and infrared, are proposed as the ideal.</p>
-<figure><img src="essay_window_power_body_v1.webp" alt="Ink schematic: sunlight enters a semi-transparent window cross-section, visible light passes through while ultraviolet and infrared are absorbed in the thin layer and carried out as current"></figure>
+<figure><img src="essay_window_power_body_v1.webp" loading="lazy" decoding="async" alt="Ink schematic: sunlight enters a semi-transparent window cross-section, visible light passes through while ultraviolet and infrared are absorbed in the thin layer and carried out as current"></figure>
 <p>From the standpoint of surface physics, the bottleneck returns to the interface. Where the transparent electrode meets the absorber, charges leak or are captured, and the thinner the film, the larger the share of that loss. Coating a uniform film of nanometre thickness reproducibly over a large pane, sealing it against decades of ultraviolet and thermal cycling, and tolerating partial shade and soiling &mdash; the conditions for a generating window form a list entirely different from a laboratory record. A technology that does not pass this list stops at the prototype.</p>
 <p>The direction matters because the energy problem of the city is a problem of land. In a city with no ground for power plants, the surfaces of buildings already standing are the only generation sites left. A modest efficiency can be repaid by area, and when generation and consumption coincide, transmission losses shrink as well. The condition under which a window becomes a power plant is, in the end, not a single number but a contract signed at once by physics, architecture and the city. Filling in its clauses, one by one, is the present state of this field.</p>
 <p class="essay-sources">Based on the general literature on building-integrated photovoltaics (BIPV) and semi-transparent solar cells. This introductory essay contains no numerical claims about specific products.</p>
@@ -1892,7 +2041,7 @@
           <details class="essay-details">
             <summary>
               <div class="essay-row">
-                <img class="essay-cover" src="essay_lead_free_v1.webp" alt="Ink drawing: a winding detour road curves around a deep teal ring toward a small sun on the horizon">
+                <img class="essay-cover" width="96" height="72" loading="lazy" decoding="async" src="essay_lead_free_v1.webp" alt="Ink drawing: a winding detour road curves around a deep teal ring toward a small sun on the horizon">
                 <div class="essay-meta"><span class="essay-date">Nov 2026</span></div>
                 <div class="essay-main">
                   <div class="essay-title">The Long Detour Toward a Lead-Free Solar Cell</div>
@@ -1905,7 +2054,7 @@
 <p class="lede">Removing lead from a perovskite is not the substitution of one element. It is learning again the physics of the moment a crystal is born, and that is why this road is not a straight line but a detour.</p>
 <p>At the centre of the halide perovskite solar cell sits lead. Lead carries the outstanding optoelectronic properties of this material, and at the same time it is the question that follows the technology to the gate of commercialization. The environmental burden of soluble lead compounds is a matter of trust before it is a matter of regulation. Replacing lead with tin has therefore been a long-standing task of the field. Tin belongs to the same group and carries a far smaller toxic burden. In real devices, however, tin-based materials long failed to catch up with their lead-based counterparts. The reason lay in the very speed at which the film is born.</p>
 <p>Tin perovskites solidify too fast. While the solution dries, crystallization proceeds uncontrolled, the film fills with voids and defects, and the easy oxidation of tin adds a further handicap from the start. For the origin of this speed, a plausible account circulated for years: tin compounds were said to bind the solvent more strongly. In 2024, a study in Nature Communications tested this account directly by computation, and the answer was the opposite. Per solvent molecule, the binding strength of tin and lead was practically indistinguishable. The real difference lay elsewhere. The stereochemically active 5s lone pair of tin destabilizes the highly coordinated solvate structures and lowers the barrier for solvent release that precedes crystallization. Tin is fast not because it holds on more tightly, but because it lets go earlier.</p>
-<figure><img src="essay_lead_free_body_v1.webp" alt="Ink schematic: a tin centre lets its solvent molecules go early and the film below is full of holes, while tin and lead releasing solvent in step grow a uniform film"></figure>
+<figure><img src="essay_lead_free_body_v1.webp" loading="lazy" decoding="async" alt="Ink schematic: a tin centre lets its solvent molecules go early and the film below is full of holes, while tin and lead releasing solvent in step grow a uniform film"></figure>
 <p>This understanding changes the prescription, because the problem is not the strength of binding but the synchronization of crystallization. Using additives to advance the crystallization of lead and retard that of tin, so that the two elements grow at the same pace, the same study obtained uniform tin&ndash;lead films. A single computation that overturned a received account gave a mechanistic map to additive choices that had been accumulated by experience alone.</p>
 <p>The detour is not over. Preventing the oxidation of tin, keeping uniformity over large areas and securing long-term stability remain open tasks. What the field has learned, however, is clear. Replacing a material does not end with changing its composition. Substitution begins only when the physics of the moment a crystal is born is understood. The road to a lead-free solar cell is long, and what shortens it is not a new element but an old question asked again.</p>
 <p class="essay-sources">Source: Zhang et al., &ldquo;Synchronized crystallization in tin-lead perovskite solar cells&rdquo;, <i>Nature Communications</i> 15, 6887 (2024). DOI: <a href="https://doi.org/10.1038/s41467-024-51361-2" target="_blank" rel="noopener">10.1038/s41467-024-51361-2</a> &mdash; the computation that overturned the solvent-binding account, and the synchronized crystallization strategy for uniform tin&ndash;lead films.</p>
@@ -1917,7 +2066,7 @@
           <details class="essay-details">
             <summary>
               <div class="essay-row">
-                <img class="essay-cover" src="essay_record_shadow_v1.webp" alt="Ink drawing: a tiny glowing record cell shines over a large solar module that casts a long hatched shadow">
+                <img class="essay-cover" width="96" height="72" loading="lazy" decoding="async" src="essay_record_shadow_v1.webp" alt="Ink drawing: a tiny glowing record cell shines over a large solar module that casts a long hatched shadow">
                 <div class="essay-meta"><span class="essay-date">Nov 2026</span></div>
                 <div class="essay-main">
                   <div class="essay-title">The Shadow of the Record: What 34 Percent Does Not Say</div>
@@ -1930,7 +2079,7 @@
 <p class="lede">An efficiency record tells us the ceiling a material can reach. A module's efficiency, in contrast, tells us how honestly that material has been spread over a large area. The gap between the two numbers is precisely where solar-cell research stands today.</p>
 <p>The efficiency record of a solar cell is renewed every year. A number measured on a small cell becomes the headline, and it is read as if it were the capability of the material itself. The stage on which records are set, however, is smaller than a fingernail, and the current is collected faithfully only within that small area. As an experiment that asks what a material can do, this is legitimate. The trouble begins when the number is translated into a promise about a product.</p>
 <p>When the area grows, the story changes. In going from cell to module, efficiency almost always falls, and when the loss is decomposed, the largest share belongs neither to current nor to voltage but to a third quantity, the fill factor. A recent analysis of large-area perovskite modules showed this quantitatively. Of the total loss incurred in scaling, the fill factor accounted for the largest part, and most of that deficit came from a term associated with the diode ideality factor. Non-uniformity that hides inside an average on a small area has nowhere to hide on a large one. The distribution of defects, the variation of film thickness and the resistance of electrodes all grow with area, and the fill factor reports their sum first and most honestly.</p>
-<figure><img src="essay_record_shadow_body_v2.webp" alt="Ink schematic: an ideal square current-voltage curve beside a sagging module curve, the area lost between them hatched in teal"></figure>
+<figure><img src="essay_record_shadow_body_v2.webp" loading="lazy" decoding="async" alt="Ink schematic: an ideal square current-voltage curve beside a sagging module curve, the area lost between them hatched in teal"></figure>
 <p>This gap is not a failure. It is information. If the record efficiency of a small cell points to the ceiling of a material, the fill factor of a module points to the present state of its manufacturing. Read side by side, the two numbers reveal the next question of the field. Making a known material wide, uniform and reproducible becomes as much a scientific problem as finding a new one. A module that slowed crystallization through a low-temperature process and preserved film uniformity, reaching a certified 23.9 percent at 19.48 square centimetres with a fill factor of 83.3 percent, shows that the bottleneck lay not in the material but in the uniformity of the process.</p>
 <p>The right way to read an efficiency record, therefore, is not to doubt the number but to read its conditions with it. What was the area, was it certified, and what was the fill factor. With these three questions as a habit, a record stops being an instrument of exaggeration and becomes a coordinate that tells us where the research stands. The shadow of the record says more than the record itself.</p>
 <p class="essay-sources">Source: Yan et al., &ldquo;Retarding efficiency loss upon scaling in perovskite photovoltaics as fill factor becomes the bottleneck&rdquo;, <i>Nature Communications</i> (2026). DOI: <a href="https://doi.org/10.1038/s41467-026-78867-1" target="_blank" rel="noopener">10.1038/s41467-026-78867-1</a> &mdash; the basis for the fill-factor-dominated scaling loss and for the certified low-temperature-process module at 23.9 percent (19.48 cm<sup>2</sup>, fill factor 83.3 percent).</p>
@@ -1943,7 +2092,7 @@
           <details class="essay-details">
             <summary>
               <div class="essay-row">
-                <img class="essay-cover" src="essay_fundamentals_cover_v1.webp" alt="Ink drawing: a dissolving staircase of record charts flows along a teal ribbon into a pristine perovskite lattice">
+                <img class="essay-cover" width="96" height="72" loading="lazy" decoding="async" src="essay_fundamentals_cover_v1.webp" alt="Ink drawing: a dissolving staircase of record charts flows along a teal ribbon into a pristine perovskite lattice">
                 <div class="essay-meta"><span class="essay-date">Nov 2026</span></div>
                 <div class="essay-main">
                   <div class="essay-title">Back to Fundamental Physics: The Questions the Record Era Left Behind</div>
@@ -1956,7 +2105,7 @@
 <p class="lede">The era of efficiency records left two kinds of questions behind. Some were answered by this material's physics long ago; others, no one has yet measured. The next advance in applications will come not from repeating optimization, but from finishing the fundamental measurements that were put off.</p>
 <p>Efficiency began in 2009 with a sensitized cell of about 3 percent and reached the 26 percent range for a single junction within fifteen years. The increments have grown smaller, and the accounting of the remaining losses is still approximate. On scaling to modules the fill factor fails first, the fraction of charge lost to nonradiative recombination is reported differently from device to device, and stability is managed by rules of thumb. Optimization has been powerful, but the questions that optimization can answer are exhausted. What blocks progress now is not processing. It is the physical quantities that have not been measured.</p>
 <p>The physics of this material existed before its application. CH<sub>3</sub>NH<sub>3</sub>PbI<sub>3</sub> was synthesized in 1978, and in the dormant decades that followed, measurements established that the picosecond rotation of methylammonium contributes to the dielectric response and that the exciton is of Wannier–Mott type with a binding energy of a few tens of meV. When the field expanded rapidly after 2013, these results were forgotten and the arguments were held again. Reported exciton binding energies spread from 2 to 60 meV, depending on the dielectric model assumed, and what ended the dispute was not a new theory but a model-independent measurement, magneto-absorption in pulsed fields to 150 T. Relativistic electronic structure followed the same pattern. That spin–orbit coupling splits the Pb 6<i>p</i> conduction states by roughly 1 eV was established soon after ignition, yet whether a Rashba splitting is real has remained unsettled for years. The price of skipping the fundamental measurement was years of controversy, and where the measurement existed, the argument ended. This is the pattern the history of the field shows repeatedly.</p>
-<figure><img src="essay_fundamentals_body_v1.webp" alt="Ink drawing: an ARPES cone, terahertz waves and Landau fan lines converge on a perovskite lattice"></figure>
+<figure><img src="essay_fundamentals_body_v1.webp" loading="lazy" decoding="async" alt="Ink drawing: an ARPES cone, terahertz waves and Landau fan lines converge on a perovskite lattice"></figure>
 <h4>Possibility 1 — Decide what the carrier is</h4>
 <p>What carries charge at room temperature: an ordinary carrier moving in a band, or a large polaron that drags the polar distortion of the lattice with it? This verdict is not a matter of academic taste. Once the identity of the carrier is settled, the intrinsic ceiling of the mobility becomes calculable, and that ceiling sets the design rules for device thickness, tolerable defect density, and junction structure. Design remains empirical because the value of the ceiling has not been fixed. What is needed is not indirect inference but a measurement that reads the dispersion and the effective mass directly. Temperature- and time-resolved ARPES, THz-TDS that separates the phonon and polaron responses, and Landau-level spectroscopy in high magnetic fields can close this question by triangulating one another.</p>
 <h4>Possibility 2 — Fix the culprit of nonradiative recombination, quantitatively</h4>
@@ -1972,7 +2121,7 @@
           <details class="essay-details">
             <summary>
               <div class="essay-row">
-                <img class="essay-cover" src="essay_watts_tons_v1.webp" alt="Solar light enters a halide perovskite lattice whose bonds extend into a neural network">
+                <img class="essay-cover" width="96" height="72" loading="lazy" decoding="async" src="essay_watts_tons_v1.webp" alt="Solar light enters a halide perovskite lattice whose bonds extend into a neural network">
                 <div class="essay-meta"><span class="essay-date">Oct 2026</span></div>
                 <div class="essay-main">
                   <div class="essay-title">The Age of Watts and Tons: Halide Perovskite</div>
@@ -1998,7 +2147,7 @@
 <p>The three devices differ only in function. The physics that decides their performance and their limits is one. It is the dynamics of carriers coupled to the lattice and of ions inside the lattice.</p>
 <p>A solar cell changes light into current. A memory changes current into a state. A battery changes ions into storage. On the surface, these are three different devices. Inside the devices, the same scene is repeated. A carrier moves together with the deformation of the lattice, an ion moves inside the lattice, and these movements decide the response of the device.</p>
 <p>Halide Perovskite (HP) is a material in which this common physics appears clearly. The lattice is soft and strongly polar, so the coupling between the carriers and the lattice governs the transport directly.</p>
-<figure><img src="essay_one_physics_v1.webp" alt="One halide perovskite lattice core branching into a solar cell, a neuromorphic network, and a layered battery"></figure>
+<figure><img src="essay_one_physics_v1.webp" loading="lazy" decoding="async" alt="One halide perovskite lattice core branching into a solar cell, a neuromorphic network, and a layered battery"></figure>
 <h4><span class="no">01</span>Current Carried by Polarons (Solar Cells)</h4>
 <p>In an HP solar cell, the current is not carried by bare carriers. A carrier moves as a polaron, together with the polarization and the deformation of the lattice around it. The mobility, the diffusion length, and the recombination rate are properties of this polaron. Ion migration is the axis that causes hysteresis and degradation. The transport that decides the efficiency and the ion migration that decides the stability separate from the same carrier–lattice coupling. The design of a solar cell starts from reading the strength and the character of this coupling.</p>
 <h4><span class="no">02</span>The Cost Becomes a Function (Neuromorphic Memory)</h4>
@@ -2071,6 +2220,7 @@
       </p>
     </div>
   </section>
+  </main>
 
   <!-- ════════ FOOTER ════════ -->
   <footer>
@@ -2089,20 +2239,66 @@
   <script>
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        if (e.isIntersecting || e.boundingClientRect.top < window.innerHeight) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
       }
-    }, { threshold: 0.05, rootMargin: '0px 0px -8px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px 80px 0px' });
     document.querySelectorAll('.reveal').forEach((el, i) => {
       el.style.transitionDelay = Math.min(i % 5, 4) * 40 + 'ms';
-      io.observe(el);
+      if (el.getBoundingClientRect().top < window.innerHeight + 80) el.classList.add('in');
+      else io.observe(el);
     });
 
-    // ── Publications · Research Lookbook (themes from data/themes.json; keyword fallback for unmapped DOIs)
+    // Shared data fetch (publications + themes fetched once and reused by Lookbook & Complete Archive)
+    const siteDataPromise = Promise.all([
+      fetch('data/publications.json').then((r) => r.ok ? r.json() : Promise.reject(r.status)),
+      fetch('data/themes.json').then((r) => r.ok ? r.json() : null).catch(() => null)
+    ]);
+
+    // ── Publications · Research Lookbook (themes from data/themes.json; dynamic pagination & TOC targets)
     const escLB = (t) => String(t).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     const JUNGLB = /^M(in)?[\s.‐-]*C(herl)?\.?\s*Jung$/;
     const CO_CORR_LB = new Set(['10.1016/j.apsusc.2026.166846']);
     const authorsLB = (a, doi) => a.map((n, i) => escLB(n) + (JUNGLB.test(n) && (i === a.length - 1 || CO_CORR_LB.has(doi)) ? '*' : '')).join(', ');
-    const T = {"introLead": "papers. Four collections. One persistent question — what does light reveal about the matter it touches?", "introBody": "This lookbook gathers the publications of Min-Cherl Jung and his laboratory, sorted not by year but by theme: the surfaces and interfaces where devices begin, the soft lattice where carriers dress themselves as polarons, the terahertz gap where defects leave fingerprints, and the materials that became solar cells, memories and sensors.", "introTail": "Read it in order, or open any collection. Every entry carries its DOI — the light is one click away.", "toc": ["Cover Story — Two Reviews on Polarons", "01 · Surfaces &amp; Interfaces", "02 · Polarons &amp; the Soft Lattice", "03 · Terahertz Fingerprints", "04 · Materials &amp; Devices", "Colophon"], "tocTargets": [1, 2, 5, 6, 8, 10], "figcap": "A polaron, dressed by the lattice it moves through.", "storyTitle": "Two Reviews,<br>One Question", "storyBody1": "How does a charge carrier travel through a crystal that will not sit still? The laboratory's two 2026 reviews frame the question — and weigh the structural evidence — for lead-halide perovskites.", "storyBody2": "One argues what the evidence does <em>not</em> establish. The other follows the carrier that moves as if the lattice were smooth, because the lattice dresses it.", "reviewsHead": "The Reviews", "storyNote": "Detailed summaries of both reviews follow below the book.", "cols": {"SURFACE": {"title": "Surfaces &amp; Interfaces, Read by Light", "sub": "화학 상태와 밴드 구조, 묻힌 계면을 방사광으로 읽다.", "intro": "Chemical states, band structures and buried interfaces, measured with synchrotron spectroscopy — the founding craft of this laboratory, from GeTe phase-change films to perovskite single crystals.", "head": "Collection 01"}, "DYNAMICS": {"title": "Polarons &amp; the Soft Lattice", "sub": "부드러운 격자 속에서 캐리어는 어떻게 옷을 입는가.", "intro": "How carriers dress themselves in a soft, anharmonic lattice — phonons, polarons, and the dynamics between them.", "head": "Collection 02"}, "THZ": {"title": "Terahertz Fingerprints", "sub": "결함과 분자의 지문을 테라헤르츠로 읽다.", "intro": "Phonons and molecular defects in halide perovskites, fingerprinted in the terahertz gap — where a missing molecule absorbs as loudly as a present one.", "head": "Collection 03"}, "MATERIALS": {"title": "Materials &amp; Devices", "sub": "물질을 기능으로 바꾸는 일.", "intro": "Perovskite solar cells, phase-change materials and organic electronics — matter made functional.", "head": "Collection 04"}}, "contd": " · continued", "papersWord": "papers", "worksWord": "works", "endOf": "— End of Collection NN —", "coloTitle": "About this<br>Lookbook", "coloBody1": "Publications of Min-Cherl Jung (ORCID 0000-0002-6073-0908), Innovation Lab for Halide Perovskite Materials, Global Institute of Future Technology, Shanghai Jiao Tong University — as listed on the laboratory homepage, sorted into four collections.", "coloBody2": "Illustration: a polaron in a halide perovskite lattice, drawn for this edition.", "spreadWord": "Spread"};
+    const T = {
+      introLead: "papers. Four collections. One persistent question — what does light reveal about the matter it touches?",
+      introBody: "This lookbook gathers the publications of Min-Cherl Jung and his laboratory, sorted not by year but by theme: the surfaces and interfaces where devices begin, the soft lattice where carriers dress themselves as polarons, the terahertz gap where defects leave fingerprints, and the materials that became solar cells, memories and sensors.",
+      introTail: "Read it in order, or open any collection. Every entry carries its DOI — the light is one click away.",
+      tocLabels: {
+        cover: "Cover Story — Two Reviews on Polarons",
+        SURFACE: "01 · Surfaces &amp; Interfaces",
+        DYNAMICS: "02 · Polarons &amp; the Soft Lattice",
+        THZ: "03 · Terahertz Fingerprints",
+        MATERIALS: "04 · Materials &amp; Devices",
+        colophon: "Colophon"
+      },
+      figcap: "A polaron, dressed by the lattice it moves through.",
+      storyTitle: "Two Reviews,<br>One Question",
+      storyBody1: "How does a charge carrier travel through a crystal that will not sit still? The laboratory's two 2026 reviews frame the question — and weigh the structural evidence — for lead-halide perovskites.",
+      storyBody2: "One argues what the evidence does <em>not</em> establish. The other follows the carrier that moves as if the lattice were smooth, because the lattice dresses it.",
+      reviewsHead: "The Reviews",
+      storyNote: "Detailed summaries of both reviews follow below the book.",
+      cols: {
+        SURFACE: { title: "Surfaces &amp; Interfaces, Read by Light", sub: "Reading chemical states and buried interfaces with synchrotron light.", intro: "Chemical states, band structures and buried interfaces, measured with synchrotron spectroscopy — the founding craft of this laboratory, from GeTe phase-change films to perovskite single crystals.", head: "Collection 01" },
+        DYNAMICS: { title: "Polarons &amp; the Soft Lattice", sub: "How charge carriers dress themselves in a soft lattice.", intro: "How carriers dress themselves in a soft, anharmonic lattice — phonons, polarons, and the dynamics between them.", head: "Collection 02" },
+        THZ: { title: "Terahertz Fingerprints", sub: "Reading defect and molecular fingerprints in the terahertz gap.", intro: "Phonons and molecular defects in halide perovskites, fingerprinted in the terahertz gap — where a missing molecule absorbs as loudly as a present one.", head: "Collection 03" },
+        MATERIALS: { title: "Materials &amp; Devices", sub: "Turning soft-lattice physics into working devices.", intro: "Perovskite solar cells, phase-change materials and organic electronics — matter made functional.", head: "Collection 04" }
+      },
+      contd: " · continued",
+      papersWord: "papers",
+      worksWord: "works",
+      endOf: "— End of Collection NN —",
+      archivePlateKick: "COMPLETE ARCHIVE",
+      archivePlateTitle: "Search &amp; Filter<br>All Papers",
+      archivePlateBody: "Filter every publication by year, research axis, keyword, or DOI in the searchable archive.",
+      archivePlateBtn: "Open Complete Archive →",
+      coloTitle: "About this<br>Lookbook",
+      coloBody1: "Publications of Min-Cherl Jung (ORCID 0000-0002-6073-0908), Innovation Lab for Halide Perovskite Materials, Global Institute of Future Technology, Shanghai Jiao Tong University — as listed on the laboratory homepage, sorted into four collections.",
+      coloBody2: "Illustration: a polaron in a halide perovskite lattice, drawn for this edition.",
+      spreadWord: "Spread"
+    };
     const REVIEWS = [
       { title: 'Polarons in Lead-Halide Perovskites: What the Structural Evidence Does and Does Not Establish', meta: 'Maeng, Lee, Park, Oh & Jung · arXiv:2610.17809', url: 'https://arxiv.org/abs/2610.17809' },
       { title: 'Band-like Carriers in a Soft, Anharmonic Lattice: Lead-Halide Perovskites', meta: 'Lee, Maeng, Park, Oh & Jung · arXiv:2608.28104', url: 'https://arxiv.org/abs/2608.28104' }
@@ -2130,51 +2326,78 @@
     function lbOpener(col, count) {
       const m = T.cols[col.key];
       const cnt = col.key === 'DYNAMICS' ? (count + 2) + ' ' + T.worksWord : count + ' ' + T.papersWord;
-      return '<div class="lb-opener"><div class="lb-huge">' + col.num + '</div><h3 class="lb-col-t">' + m.title + '</h3><p class="lb-col-ko">' + m.sub + '</p><p class="lb-p">' + m.intro + '</p><p class="lb-cnt">' + cnt + '</p>' + (col.key === 'MATERIALS' ? '<div class="lb-duo"><figure><img src="lookbook-dev-solar.jpg" alt="Illustration of a perovskite solar cell"><figcaption>PEROVSKITE SOLAR CELL</figcaption></figure><figure><img src="lookbook-dev-pram.jpg" alt="Illustration of a phase-change memory cell"><figcaption>PHASE-CHANGE MEMORY</figcaption></figure></div>' : '<img class="lb-opener-img" src="' + col.img + '" alt="">') + '</div>';
+      return '<div class="lb-opener"><div class="lb-huge">' + col.num + '</div><h3 class="lb-col-t">' + m.title + '</h3><p class="lb-col-ko">' + m.sub + '</p><p class="lb-p">' + m.intro + '</p><p class="lb-cnt">' + cnt + '</p>' + (col.key === 'MATERIALS' ? '<div class="lb-duo"><figure><img src="lookbook-dev-solar.jpg" alt="Illustration of a perovskite solar cell" loading="lazy" decoding="async" fetchpriority="low"><figcaption>PEROVSKITE SOLAR CELL</figcaption></figure><figure><img src="lookbook-dev-pram.jpg" alt="Illustration of a phase-change memory cell" loading="lazy" decoding="async" fetchpriority="low"><figcaption>PHASE-CHANGE MEMORY</figcaption></figure></div>' : '<img class="lb-opener-img" src="' + col.img + '" alt="" loading="lazy" decoding="async" fetchpriority="low">') + '</div>';
     }
-    Promise.all([
-      fetch('data/publications.json').then((r) => r.ok ? r.json() : Promise.reject(r.status)),
-      fetch('data/themes.json').then((r) => r.ok ? r.json() : null).catch(() => null)
-    ]).then(([pubs, themes]) => {
+    function paginateLB(list) {
+      const pages = [];
+      let cur = [];
+      let used = 0;
+      const MAX_HEIGHT = 535;
+      list.forEach((p) => {
+        const titleLines = Math.max(1, Math.ceil((p.title || '').length / 56));
+        const authText = (p.authors || []).join(', ');
+        const authLines = Math.max(1, Math.ceil(authText.length / 66));
+        const est = 16 + titleLines * 19 + authLines * 17 + 18;
+        if (cur.length && (cur.length >= 5 || used + est > MAX_HEIGHT)) {
+          pages.push(cur);
+          cur = [];
+          used = 0;
+        }
+        cur.push(p);
+        used += est;
+      });
+      if (cur.length) pages.push(cur);
+      return pages;
+    }
+    siteDataPromise.then(([pubs, themes]) => {
       const map = (themes && themes.map) || {};
       const groups = { SURFACE: [], DYNAMICS: [], THZ: [], MATERIALS: [] };
       pubs.forEach((p) => { groups[map[p.doi] || classifyLB(p)].push(p); });
       const total = pubs.length;
       const firstYear = pubs.reduce((m, p) => Math.min(m, p.year || 9999), 9999);
       const lastYear = pubs.reduce((m, p) => Math.max(m, p.year || 0), 0);
-      const imgIntro =
-        '<div class="lb-intro"><h3 class="lb-intro-h">INTRODUCTION</h3>' +
-        '<p class="lb-p first">' + total + ' ' + T.introLead + '</p>' +
-        '<p class="lb-p">' + T.introBody + '</p>' +
-        '<p class="lb-p">' + T.introTail + '</p>' +
-        '<div class="lb-toc-t">IN THIS ISSUE</div><div class="lb-toc">' + T.toc.map((x, i) => '<button type="button" data-go="' + T.tocTargets[i] + '">' + x + '</button>').join('') + '</div></div>';
-      const imgFig =
-        '<div class="lb-figpage"><div class="lb-numzone"><div class="lb-huge">' + total + '</div><div class="lb-numcap">publications · ' + firstYear + ' — ' + lastYear + '</div></div>' +
-        '<div class="lb-figzone"><img src="lookbook-intro.jpg" alt="Illustration: a polaron glowing at the center of a halide perovskite octahedral lattice"><span class="lb-band"></span><span class="lb-figcap">' + T.figcap + '</span></div></div>';
-      const storyL =
-        '<div class="lb-opener"><div class="lb-kick">COVER STORY</div><h3 class="lb-h2">' + T.storyTitle + '</h3>' +
-        '<p class="lb-p">' + T.storyBody1 + '</p><p class="lb-p">' + T.storyBody2 + '</p><img class="lb-story-img" src="lookbook-cover.jpg" alt="Two octahedra — one holding a glowing polaron core, one wrapped in soft wavy lattice lines"></div>';
-      const storyR = lbRh(T.reviewsHead) + REVIEWS.map(lbRev).join('') + '<p class="lb-end">' + T.storyNote + '</p>';
       const slots = [];
+      const tocEntries = [{ label: T.tocLabels.cover, target: 1 }];
       COLS.forEach((col) => {
         const list = groups[col.key];
+        tocEntries.push({ label: T.tocLabels[col.key], target: 2 + Math.floor(slots.length / 2) });
         slots.push(lbOpener(col, list.length));
         if (col.key === 'DYNAMICS') {
-          slots.push(lbRh(T.cols.DYNAMICS.head) + REVIEWS.map(lbRev).join('') + list.map(lbRow).join(''));
+          slots.push(lbRh(T.cols.DYNAMICS.head) + REVIEWS.map(lbRev).join('') + list.map(lbRow).join('') + '<p class="lb-end">' + T.endOf.replace('NN', col.num) + '</p>');
           return;
         }
-        for (let i = 0; i < list.length; i += 7) {
-          const head = T.cols[col.key].head + (i > 0 ? T.contd : '');
-          let html = lbRh(head) + list.slice(i, i + 7).map(lbRow).join('');
-          if (i + 7 >= list.length) html += '<p class="lb-end">' + T.endOf.replace('NN', col.num) + '</p>';
+        const pages = paginateLB(list);
+        pages.forEach((chunk, pi) => {
+          const head = T.cols[col.key].head + (pi > 0 ? T.contd : '');
+          let html = lbRh(head) + chunk.map(lbRow).join('');
+          if (pi === pages.length - 1) html += '<p class="lb-end">' + T.endOf.replace('NN', col.num) + '</p>';
           slots.push(html);
-        }
+        });
       });
+      if (slots.length % 2 === 1) {
+        slots.push('<div class="lb-end-plate"><div class="lb-kick">' + T.archivePlateKick + '</div><h3 class="lb-h2">' + T.archivePlateTitle + '</h3><p class="lb-p">' + T.archivePlateBody + '</p><button type="button" class="lb-cta-btn" data-open-archive>' + T.archivePlateBtn + '</button></div>');
+      }
+      tocEntries.push({ label: T.tocLabels.colophon, target: 2 + Math.floor(slots.length / 2) });
       const colo =
         '<div class="lb-opener"><div class="lb-kick">COLOPHON</div><h3 class="lb-h2">' + T.coloTitle + '</h3>' +
         '<p class="lb-p">' + T.coloBody1 + '</p><p class="lb-p">' + T.coloBody2 + '</p><p class="lb-fin">— Fin —</p></div>';
       slots.push(colo);
       slots.push('<div class="lb-authorpage" role="img" aria-label="Pencil sketch portrait of Min-Cherl Jung"></div>');
+
+      const imgIntro =
+        '<div class="lb-intro"><h3 class="lb-intro-h">INTRODUCTION</h3>' +
+        '<p class="lb-p first">' + total + ' ' + T.introLead + '</p>' +
+        '<p class="lb-p">' + T.introBody + '</p>' +
+        '<p class="lb-p">' + T.introTail + '</p>' +
+        '<div class="lb-toc-t">IN THIS ISSUE</div><div class="lb-toc">' + tocEntries.map((x) => '<button type="button" data-go="' + x.target + '">' + x.label + '</button>').join('') + '</div></div>';
+      const imgFig =
+        '<div class="lb-figpage"><div class="lb-numzone"><div class="lb-huge">' + total + '</div><div class="lb-numcap">publications · ' + firstYear + ' — ' + lastYear + '</div></div>' +
+        '<div class="lb-figzone"><img src="lookbook-intro.jpg" alt="Illustration: a polaron glowing at the center of a halide perovskite octahedral lattice" loading="lazy" decoding="async"><span class="lb-band"></span><span class="lb-figcap">' + T.figcap + '</span></div></div>';
+      const storyL =
+        '<div class="lb-opener"><div class="lb-kick">COVER STORY</div><h3 class="lb-h2">' + T.storyTitle + '</h3>' +
+        '<p class="lb-p">' + T.storyBody1 + '</p><p class="lb-p">' + T.storyBody2 + '</p><img class="lb-story-img" src="lookbook-cover.jpg" alt="Two octahedra — one holding a glowing polaron core, one wrapped in soft wavy lattice lines" loading="lazy" decoding="async" fetchpriority="low"></div>';
+      const storyR = lbRh(T.reviewsHead) + REVIEWS.map(lbRev).join('') + '<p class="lb-end">' + T.storyNote + '</p>';
+
       const spreads = [[imgIntro, imgFig], [storyL, storyR]];
       for (let i = 0; i < slots.length; i += 2) spreads.push([slots[i], slots[i + 1] || '']);
       const book = document.getElementById('lbBook');
@@ -2191,6 +2414,7 @@
       const nextBtn = document.getElementById('lbNext');
       function render() {
         sheets.forEach((s, i) => {
+          s.classList.toggle('is-current', i === cur);
           if (i < cur) { s.style.transform = 'rotateY(-180deg)'; s.style.zIndex = i + 1; }
           else { s.style.transform = 'rotateY(0deg)'; s.style.zIndex = N - i; }
           s.style.pointerEvents = (i === cur) ? 'auto' : 'none';
@@ -2199,16 +2423,30 @@
         bar.style.width = ((cur + 1) / N * 100) + '%';
         prevBtn.style.opacity = cur === 0 ? .4 : 1;
         nextBtn.style.opacity = cur === N - 1 ? .4 : 1;
+        prevBtn.disabled = cur === 0;
+        nextBtn.disabled = cur === N - 1;
       }
-      function next() { if (cur < N - 1) { cur++; render(); } }
-      function prev() { if (cur > 0) { cur--; render(); } }
+      function goTo(idx, scrollTopOnMobile) {
+        cur = Math.max(0, Math.min(N - 1, idx));
+        render();
+        if (scrollTopOnMobile && window.innerWidth <= 767) {
+          document.getElementById('lookbook').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+      function next() { if (cur < N - 1) goTo(cur + 1, true); }
+      function prev() { if (cur > 0) goTo(cur - 1, true); }
       nextBtn.addEventListener('click', next);
       prevBtn.addEventListener('click', prev);
       book.addEventListener('click', (e) => {
+        if (window.innerWidth <= 767) return;
         if (e.target.closest('a') || e.target.closest('button')) return;
         next();
       });
-      book.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { cur = parseInt(b.getAttribute('data-go'), 10); render(); }));
+      book.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { goTo(parseInt(b.getAttribute('data-go'), 10), true); }));
+      book.querySelectorAll('[data-open-archive]').forEach((b) => b.addEventListener('click', () => {
+        const archTab = document.querySelector('[data-pub-view="archive"]');
+        if (archTab) archTab.click();
+      }));
       render();
     }).catch((e) => console.warn('lookbook unavailable, keeping static list', e));
 
@@ -2216,25 +2454,36 @@
     fetch('data/stats.json').then((r) => r.ok ? r.json() : Promise.reject(r.status)).then((st) => {
       document.querySelectorAll('[data-stat]').forEach((el) => { if (st[el.dataset.stat]) el.textContent = st[el.dataset.stat].toLocaleString('en-US'); });
     }).catch(() => {});
-  
+
 
     // -- Publications Dual View + Complete Archive (existing data only)
     (function () {
-      const buttons = document.querySelectorAll('[data-pub-view]');
+      const buttons = [...document.querySelectorAll('[data-pub-view]')];
       const panels = {
         lookbook: document.querySelector('[data-pub-panel="lookbook"]'),
         archive: document.querySelector('[data-pub-panel="archive"]')
       };
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const view = btn.getAttribute('data-pub-view');
-          buttons.forEach((b) => {
-            const on = b === btn;
-            b.classList.toggle('is-active', on);
-            b.setAttribute('aria-selected', on ? 'true' : 'false');
-          });
-          if (panels.lookbook) panels.lookbook.hidden = view !== 'lookbook';
-          if (panels.archive) panels.archive.hidden = view !== 'archive';
+      function activateView(btn) {
+        const view = btn.getAttribute('data-pub-view');
+        buttons.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+          b.tabIndex = on ? 0 : -1;
+        });
+        if (panels.lookbook) panels.lookbook.hidden = view !== 'lookbook';
+        if (panels.archive) panels.archive.hidden = view !== 'archive';
+      }
+      buttons.forEach((btn, idx) => {
+        btn.tabIndex = btn.classList.contains('is-active') ? 0 : -1;
+        btn.addEventListener('click', () => activateView(btn));
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length;
+            buttons[nextIdx].focus();
+            activateView(buttons[nextIdx]);
+          }
         });
       });
 
@@ -2298,10 +2547,7 @@
         }).join('');
       }
 
-      Promise.all([
-        fetch('data/publications.json').then((r) => r.json()),
-        fetch('data/themes.json').then((r) => r.json()).catch(() => ({ map: {}, collections: [] }))
-      ]).then(([pubData, themes]) => {
+      siteDataPromise.then(([pubData, themes]) => {
         pubs = Array.isArray(pubData) ? pubData.slice() : [];
         pubs.sort((a, b) => (b.year || 0) - (a.year || 0) || String(a.title||'').localeCompare(String(b.title||'')));
         themeMap = (themes && themes.map) || {};
