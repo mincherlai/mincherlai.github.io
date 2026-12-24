@@ -1,4 +1,4 @@
 {
- "publications": "ok",
- "stats": "ok"
+ "publications": "HTTPError: HTTP Error 429: Too Many Requests",
+ "stats": "openalex-fallback (HTTPError: HTTP Error 403: Forbidden)"
 }
