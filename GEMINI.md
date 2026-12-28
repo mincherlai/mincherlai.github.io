@@ -38,16 +38,16 @@ Canonical project rules for managing the personal, non-commercial academic homep
     3. `Atomic-Scale Operando Surface & Interface Dynamics`
 - **Data pipeline (`scripts/fetch_data.py`)**: Keep mis-linked non-author DOIs excluded via `SKIP_DOIS` (`10.1140/epjb/e2008-00396-1`), preserve `P3 polymer` without subscripting, and keep Lookbook pagination & TOC targets dynamically computed.
 
-## 6. Weekly Scientific Essay Queue (Remaining 7 of 10)
-- **Published (3)**:
+## 6. Weekly Scientific Essay Queue (Remaining 6 of 10)
+- **Published (4)**:
   - Essay 01 (`Softness Is Not Fragility`, 2026-12-13, `Y. M. Lee et al.`)
   - Essay 06 (`A Single Breath of Humidity`, 2026-12-18, `J. I. J. Choi et al.`)
   - Essay 02 (`Watching a Polaron Form`, 2026-12-22, `I. Maeng et al.` / `Y. M. Lee et al.`)
+  - Essay 03 (`Listening to Imperfections Without Touching Them`, 2026-12-28, `I. Maeng et al.`)
 - **Remaining queue (publish 1 per week on Mondays, sequentially)**:
 
 | Order | Title (EN / KR) | Images (`assets/images/`) | Primary Sources (Re-verify 1st author before publishing) |
 | --- | --- | --- | --- |
-| Essay 03 | Listening to Imperfections Without Touching Them / 만지지 않고 결함의 목소리를 듣다 | `essay-03-thz-fingerprint-cover.jpg`, `essay-03-thz-fingerprint-figure.jpg` | `10.3390/nano16171072`, `10.1016/j.mtphys.2022.100960` |
 | Essay 04 | The Secret Life of a Grain Boundary / 결정립계의 숨겨진 삶 | `essay-04-grain-boundary-cover.jpg`, `essay-04-grain-boundary-figure.jpg` | `10.1016/j.mtphys.2022.100960`, `10.3390/nano16171072` |
 | Essay 05 | What Happens While a Material Cools / 식어가는 순간에 결정되는 운명 | `essay-05-cooling-memory-cover.jpg`, `essay-05-cooling-memory-figure.jpg` | `10.1016/j.apsusc.2026.166846` |
 | Essay 07 | Why We Build Crystals in Vacuum / 왜 굳이 진공에서 결정을 쌓는가 | `essay-07-vacuum-sve-cover.jpg`, `essay-07-vacuum-sve-figure.jpg` | `10.3390/nano16171072`, `10.1016/j.apsusc.2026.166846` |
