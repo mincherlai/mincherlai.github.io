@@ -1,4 +1,4 @@
 {
  "publications": "ok",
- "stats": "openalex-fallback (HTTPError: HTTP Error 403: Forbidden)"
+ "stats": "openalex-fallback (IndexError: list index out of range)"
 }
